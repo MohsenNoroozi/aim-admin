@@ -85,3 +85,33 @@ input:-webkit-autofill:active {
   box-shadow: none !important;
   border: 1px solid rgba(0, 0, 0, 0.12);
 }
+
+.q-breadcrumbs {
+  line-height: .8rem !important;
+}
+
+.q-dialog__inner--minimized > div {
+  max-width: 65vw;
+}
+
+// custom scss colors
+.text-light {color: $light !important;} .bg-light {background-color: $light !important;}
+.text-light-page {color: $light-page !important;} .bg-light-page {background-color: $light-page !important;}
+.text-main-menu-background {color: $main-menu-background !important;}.bg-main-menu-background {background-color: $main-menu-background !important;}
+
+// custom classes
+.page-title {
+  font-size: 1.15rem;
+  margin: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.no-decoration {
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+.text-shadow {
+  text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.2), 0 -1px 4px rgba(255, 255, 255, 0.3);
+}
