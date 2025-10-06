@@ -77,6 +77,14 @@ const routes = [
           }
         ]
       },
+
+      /* My Profile */
+      {
+        path: '/my-profile',
+        name: 'My Profile',
+        component: () => import('pages/MyProfile/MyProfileDetails.vue'),
+      },
+
     ],
   },
 
