@@ -3,7 +3,7 @@
     <img
       alt="Quasar logo"
       src="/images/logo.png"
-      style="width: 200px; height: 200px"
+      style="height: 200px"
     >
   </q-page>
 </template>

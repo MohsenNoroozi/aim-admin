@@ -139,8 +139,7 @@ import {useQuasar, date} from "quasar"
 import {useRoute, useRouter} from "vue-router"
 import {storeToRefs} from "pinia"
 import {useUserStore} from "stores/user-store.js"
-import routes from 'src/router/routes'
-import {api} from "boot/xhr.js";
+import {api} from "boot/xhr.js"
 
 const appName = import.meta.env.VITE_APP_NAME ?? 'Assess Lite'
 const $q = useQuasar()
@@ -158,17 +157,9 @@ const scrollYPosition = ref(0)
 const expandedCategory = ref(null)
 
 const links = [
-  {text: 'Dashboard', icon: 'dashboard', to: {name: 'Dashboard'}},
+  {text: 'Dashboard', icon: 'dashboard', to: {name: 'Home'}},
   {text: 'Assessments', icon: 'checklist', to: {name: 'Assessments'}},
 ]
-
-const routePermissionMap = {}
-;(function buildPermissionMap(routes) {
-  routes.forEach(route => {
-    if (route.name) routePermissionMap[route.name] = route.meta?.requiresPermission
-    if (route.children) buildPermissionMap(route.children)
-  })
-})(routes)
 
 const shouldExpand = link => link.category && link.category === expandedCategory.value
 

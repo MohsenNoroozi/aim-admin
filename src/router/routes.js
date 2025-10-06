@@ -45,11 +45,11 @@ const routes = [
     path: '/',
     component: () => import('layouts/MainLayout.vue'),
     beforeEnter: authCheck,
-    redirect: {name: 'Dashboard'},
+    redirect: {name: 'Home'},
     children: [
       {
-        path: '/dashboard',
-        name: 'Dashboard',
+        path: '/home',
+        name: 'Home',
         component: () => import('pages/IndexPage.vue')
       },
 
