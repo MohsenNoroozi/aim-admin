@@ -99,7 +99,7 @@
           <template v-for="(link, i) in links" :key="i">
             <template v-if="link.category">
               <q-expansion-item :model-value="shouldExpand(link)" dense-toggle :icon="link.icon" :label="link.category">
-                <q-item v-for="item in link.items" :key="item.text" v-ripple :to="item.to" active-class="text-white text-bold" :exact="false" clickable :disable="item.disabled">
+                <q-item v-for="item in link.items" :key="item.text" v-ripple :to="item.to" active-class="text-white text-bold bg-main-menu-background" :exact="false" clickable :disable="item.disabled">
                   <q-item-section avatar class="menu-bullet">&#8226;</q-item-section>
                   <q-item-section>
                     <q-item-label>{{ item.text }}</q-item-label>
@@ -107,7 +107,7 @@
                 </q-item>
               </q-expansion-item>
             </template>
-            <q-item v-else v-ripple :to="link.to" active-class="text-white text-bold" clickable :exact="false" :disable="link.disabled">
+            <q-item v-else v-ripple :to="link.to" active-class="text-white text-bold bg-main-menu-background" clickable :exact="false" :disable="link.disabled">
               <q-item-section avatar>
                 <q-icon :name="link.icon"/>
               </q-item-section>

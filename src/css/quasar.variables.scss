@@ -12,17 +12,20 @@
 // to match your app's branding.
 // Tip: Use the "Theme Builder" on Quasar's documentation website.
 
-$primary   : #0090FF; // Light Blue
-$secondary : #9300B8; // Light Purple
-$accent    : #EE82EE; // Light Pink
+$primary: #0090FF; // Light Blue
+$secondary: #9300B8; // Light Purple
+$accent: #EE82EE; // Light Pink
 
-$dark      : #371561; // Dark Purple
-$dark-page : #13024F; // Dark Blue
+$dark: #371561; // Dark Purple
+$dark-page: #13024F; // Dark Blue
+$light: #f7f7f7;
+$light-page: #f8f8f8;
+$main-menu-background: rgba(5, 110, 233, .3);
 
-$positive  : #21BA45;
-$negative  : #C10015;
-$info      : #31CCEC;
-$warning   : #F2C037;
+$positive: #21BA45;
+$negative: #C10015;
+$info: #31CCEC;
+$warning: #F2C037;
 
 // Global border radius
 $generic-border-radius: 20px !default;
