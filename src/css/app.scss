@@ -95,6 +95,8 @@ input:-webkit-autofill:active {
 }
 
 // custom scss colors
+.text-dark {color: $dark !important;} .bg-dark {background-color: $dark !important;}
+.text-dark-page {color: $dark-page !important;} .bg-dark-page {background-color: $dark-page !important;}
 .text-light {color: $light !important;} .bg-light {background-color: $light !important;}
 .text-light-page {color: $light-page !important;} .bg-light-page {background-color: $light-page !important;}
 .text-main-menu-background {color: $main-menu-background !important;}.bg-main-menu-background {background-color: $main-menu-background !important;}
