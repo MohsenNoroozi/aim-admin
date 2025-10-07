@@ -1,5 +1,5 @@
 <template>
-  <div class="row q-col-gutter-lg q-mb-md reverse">
+  <div class="row q-col-gutter-lg reverse">
     <div class="col-12 col-md-auto">
       <q-card style="min-width:256px">
         <q-card-section>

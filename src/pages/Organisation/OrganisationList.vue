@@ -18,8 +18,8 @@
           <q-form @submit="createOrganisation">
             <q-card-section>
               <UserAvatar class="text-center q-mx-auto q-mb-md" :for-user="false" square @update:avatar="file => newOrganisation.logo = file"/>
-              <q-input v-model="newOrganisation.name" autofocus filled bottom-slots label="Organisation Name" />
-              <q-input v-model="newOrganisation.description" label="Description" filled rows="6" type="textarea" />
+              <q-input v-model="newOrganisation.name" autofocus outlined bottom-slots label="Organisation Name" />
+              <q-input v-model="newOrganisation.description" label="Description" outlined rows="6" type="textarea" />
             </q-card-section>
             <q-card-actions align="right">
               <q-btn v-close-popup flat label="Cancel"/>
@@ -69,15 +69,12 @@
                 </q-card-section>
 
                 <q-card-actions align="right">
-                  <q-item class="text-grey-4 rounded-borders overflow-hidden" dense>
+                  <q-item class="text-grey-5 rounded-borders overflow-hidden" dense>
                     <q-item-section thumbnail>
-                      <q-icon color="grey-4" name="assessment"/>
+                      <q-icon color="grey-5" name="assessment" />
                     </q-item-section>
                     <q-item-section>
-                      <div class="text-h6 text-bold ellipsis">{{
-                          numberFormat(organisation?.['assessmentsCount'] ?? 0)
-                        }}
-                      </div>
+                      <div class="text-subtitle2 text-bold ellipsis">{{ numberFormat(organisation?.['assessmentsCount'] ?? 0) }}</div>
                     </q-item-section>
                   </q-item>
                 </q-card-actions>
