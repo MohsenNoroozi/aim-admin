@@ -9,18 +9,26 @@
         </q-breadcrumbs>
       </div>
       <q-space />
-      <q-btn color="primary" label="Create Organisation" no-caps rounded @click="createDialog = true"/>
+      <q-btn color="primary" label="Create Assessment" no-caps rounded @click="createDialog = true"/>
       <q-dialog v-model="createDialog" backdrop-filter="blur(4px)" persistent>
         <q-card style="width:90%;min-width:300px;max-width:500px">
           <q-card-section>
             <div class="text-h6">Create New Assessment</div>
           </q-card-section>
-          <q-form >
+          <q-form @submit="createAssessment">
             <q-card-section>
-
+              <q-input v-model="newAssessment.title" autofocus outlined bottom-slots label="Assessment Title" />
+              <OrganisationFilter v-model="newAssessment.organisationId" class="q-mb-md" />
             </q-card-section>
             <q-card-actions align="right">
-
+              <q-btn v-close-popup flat label="Cancel"/>
+              <q-btn
+                :disable="!(newAssessment.title && newAssessment.organisationId)"
+                :loading="loading === 'createAssessment'"
+                color="primary"
+                icon="add" label="Create"
+                type="submit"
+              />
             </q-card-actions>
           </q-form>
         </q-card>
@@ -32,7 +40,7 @@
         <div class="table-container">
           <q-table
             v-model:pagination="pagination"
-            :columns="columns" :loading="loading"
+            :columns="columns" :loading="loading === 'getAssessment'"
             :rows="assessments" bordered
             class="full-height"
             flat
@@ -140,11 +148,14 @@
 
 <script setup>
 import {ref, watch} from "vue"
-import {date} from "quasar"
+import {date, useQuasar} from "quasar"
+import {useRouter} from "vue-router"
 import {api} from "boot/xhr.js"
+import OrganisationFilter from "components/Filter/OrganisationFilter.vue"
 
-const createDialog = ref(false)
-const loading = ref(false)
+const $q = useQuasar()
+const router = useRouter()
+const loading = ref('')
 const assessments = ref([])
 const search = ref('')
 const pagination = ref({
@@ -154,6 +165,8 @@ const pagination = ref({
   rowsPerPage: 50,
   rowsNumber: 0,
 })
+const createDialog = ref(false)
+const newAssessment = ref({organisationId: '', title: ''})
 
 const columns = [
   {name: 'title', label: 'Title', field: 'title', sortable: true},
@@ -164,8 +177,23 @@ const columns = [
   {name: 'organisation', label: 'Organisation', field: 'organisation', sortable: true},
 ]
 
+const createAssessment = () => {
+  loading.value = 'createAssessment'
+
+  api()
+    .post('/assessments', {
+      title: newAssessment.value.title,
+      organisationId: newAssessment.value.organisationId,
+    })
+    .then(r => {
+      $q.notify({type: "positive", message: 'Assessment created successfully'})
+      router.push({name: 'Assessment Details', params: {id: r.data.id}})
+    })
+    .finally(() => loading.value = '')
+}
+
 const fetchData = (page = pagination.value.page, rowsPerPage = pagination.value.rowsPerPage, sortBy = pagination.value.sortBy, descending = pagination.value.descending) => {
-  loading.value = true
+  loading.value = 'getAssessments'
   api()
     .get('/assessments', {
       params: {
@@ -184,7 +212,7 @@ const fetchData = (page = pagination.value.page, rowsPerPage = pagination.value.
       pagination.value.descending = descending
       assessments.value = r.data.data
     })
-    .finally(() => loading.value = false)
+    .finally(() => loading.value = '')
 }
 
 const onPageChange = page => {
