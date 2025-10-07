@@ -158,7 +158,8 @@ const expandedCategory = ref(null)
 
 const links = [
   {text: 'Dashboard', icon: 'dashboard', to: {name: 'Home'}},
-  {text: 'Assessments', icon: 'checklist', to: {name: 'Assessments'}},
+  {text: 'Organisations', icon: 'business', to: {name: 'Organisations'}},
+  {text: 'Assessments', icon: 'assessment', to: {name: 'Assessments'}},
 ]
 
 const shouldExpand = link => link.category && link.category === expandedCategory.value

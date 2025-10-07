@@ -53,26 +53,73 @@ const routes = [
         component: () => import('pages/IndexPage.vue')
       },
 
-      /* Assessment */
+      /* Organisation */
       {
-        path: '/assessments',
-        name: 'Assessments',
-        redirect: {name: 'Assessments List'},
+        path: '/organisations',
+        name: 'Organisations',
+        redirect: {name: 'Organisation List'},
         children: [
           {
             path: '',
-            name: 'Assessments List',
-            component: () => import('pages/Assessment/AssessmentsList.vue'),
-            meta: {menuItem: 'Assessments List'}
+            name: 'Organisation List',
+            component: () => import('pages/Organisation/OrganisationList.vue'),
+            meta: {menuItem: 'Assessment List'}
           },
           {
             path: ':id',
             props: true,
-            name: 'Company',
-            redirect: {name: 'Company Details'},
+            name: 'Organisation',
+            redirect: {name: 'Organisation Details'},
+            component: () => import('pages/Organisation/OrganisationPage.vue'),
+            children: [
+              {
+                path: 'details',
+                name: 'Organisation Details',
+                component: () => import('pages/Organisation/OrganisationDetails.vue'),
+                meta: {menuItem: 'Organisation List',}
+              },
+              {
+                path: 'assessments',
+                name: 'Organisation Assessments',
+                component: () => import('pages/Organisation/OrganisationAssessments.vue'),
+                meta: {menuItem: 'Organisation List',}
+              },
+              {
+                path: 'overview',
+                name: 'Organisation Overview',
+                component: () => import('pages/Organisation/OrganisationOverview.vue'),
+                meta: {menuItem: 'Organisation List',}
+              },
+            ],
+          }
+        ]
+      },
+
+      /* Assessment */
+      {
+        path: '/assessments',
+        name: 'Assessments',
+        redirect: {name: 'Assessment List'},
+        children: [
+          {
+            path: '',
+            name: 'Assessment List',
+            component: () => import('pages/Assessment/AssessmentList.vue'),
+            meta: {menuItem: 'Assessment List'}
+          },
+          {
+            path: ':id',
+            props: true,
+            name: 'Assessment',
+            redirect: {name: 'Assessment Details'},
             component: () => import('pages/Assessment/AssessmentPage.vue'),
             children: [
-
+              {
+                path: 'details',
+                name: 'Assessment Details',
+                component: () => import('pages/Assessment/AssessmentPage.vue'),
+                meta: {menuItem: 'Assessment List',}
+              },
             ],
           }
         ]

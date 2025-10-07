@@ -115,3 +115,27 @@ input:-webkit-autofill:active {
 .text-shadow {
   text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.2), 0 -1px 4px rgba(255, 255, 255, 0.3);
 }
+
+.border-dashed {
+  border: 1px dashed !important;
+}
+
+.img-bg {
+  position: relative;
+  //overflow: hidden;
+  --bg-image: '';
+}
+
+.img-bg:before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 8px;
+  right: 24px;
+  bottom: 0;
+  background-image: var(--bg-image);
+  background-size: contain; /* Keeps the aspect ratio */
+  background-repeat: no-repeat;
+  background-position: center right;
+  filter: grayscale(100%) opacity(.15);
+}

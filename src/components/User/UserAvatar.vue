@@ -1,7 +1,7 @@
 <template>
   <div class="relative-position" style="width: fit-content">
-    <q-avatar :size="size" class="cursor-pointer shadow-3 q-mb-md bg-teal-1" :class="{'border-radius': square}" @click="fileInput.click()">
-      <q-img v-if="displayAvatar" :src="displayAvatar" class="bg-teal-1">
+    <q-avatar :size="size" class="cursor-pointer shadow-3 q-mb-md bg-teal-1" :class="{'rounded-borders': square}" :square="square" @click="fileInput.click()">
+      <q-img v-if="displayAvatar" :src="displayAvatar" class="bg-teal-1" :class="{'rounded-borders': square}">
         <template v-slot:loading>
           <div class="text-accent">
             <q-spinner-ios size="sm" />
@@ -11,7 +11,8 @@
           <q-icon color="black" name="image_not_supported" :size="size"/>
         </template>
       </q-img>
-      <q-img alt="" v-else class="bg-teal-5" src="/images/users.svg" :img-style="{'height':'100%', 'width':'100%'}" />
+      <q-img alt="" v-else-if="forUser" class="bg-teal-5" src="/images/users.svg" :img-style="{'height':'100%', 'width':'100%'}" />
+      <q-icon v-else name="image" color="grey" size="64px" />
       <q-spinner v-if="loading" size="2em" />
     </q-avatar>
     <q-btn v-if="displayAvatar"
@@ -37,7 +38,8 @@ import CustomDialogComponent from "components/customDialogComponent.vue"
 const props = defineProps({
   avatar: String,
   loading: Boolean,
-  square: Boolean,
+  square: {type: Boolean, default: false},
+  forUser: {type: Boolean, default: true},
   size: {type: String, default: '128px'},
 })
 
