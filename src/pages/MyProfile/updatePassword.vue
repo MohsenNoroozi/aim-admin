@@ -1,7 +1,7 @@
 <template>
   <q-card>
     <q-card-section>
-      <div class="text-subtitle1 text-weight-bold">Change Password</div>
+      <div class="section-title">Change Password</div>
     </q-card-section>
     <q-card-section>
       <q-form

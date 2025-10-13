@@ -60,39 +60,33 @@
             <template v-slot:body="props">
               <q-tr>
                 <q-td>
-                  <router-link :to="{name: 'Assessment Details', params: {id: props.row.id}}" target="_blank">
-                    <div>{{ props.row?.['title'] ?? '' }}</div>
+                  <router-link :to="{name: 'Assessment Details', params: {id: props.row.id}}">
+                    {{ props.row?.['title'] ?? '' }}
                   </router-link>
                 </q-td>
                 <q-td class="text-center">
-                  <router-link :to="{name: 'Assessment Details', params: {id: props.row.id}}" target="_blank">
+                  <router-link :to="{name: 'Assessment Details', params: {id: props.row.id}}">
                     <code>{{ props.row?.['uuid'] ?? '' }}</code>
                   </router-link>
                 </q-td>
                 <q-td class="text-center">
-                  <router-link :to="{name: 'Assessment Details', params: {id: props.row.id}}" target="_blank">
-                    <div>{{
-                        props.row?.['startsAt'] ? date.formatDate(props.row?.['startsAt'], 'DD/MM/YYYY') : ''
-                      }}
-                    </div>
+                  <router-link :to="{name: 'Assessment Details', params: {id: props.row.id}}">
+                    {{ props.row?.['startsAt'] ? date.formatDate(props.row?.['startsAt'], 'DD/MM/YYYY') : '' }}
                   </router-link>
                 </q-td>
                 <q-td class="text-center">
-                  <router-link :to="{name: 'Assessment Details', params: {id: props.row.id}}" target="_blank">
-                    <div>{{
-                        props.row?.['expiresAt'] ? date.formatDate(props.row?.['expiresAt'], 'DD/MM/YYYY') : ''
-                      }}
-                    </div>
+                  <router-link :to="{name: 'Assessment Details', params: {id: props.row.id}}">
+                    {{ props.row?.['expiresAt'] ? date.formatDate(props.row?.['expiresAt'], 'DD/MM/YYYY') : '' }}
                   </router-link>
                 </q-td>
                 <q-td class="text-center">
-                  <router-link :to="{name: 'Assessment Details', params: {id: props.row.id}}" target="_blank">
+                  <router-link :to="{name: 'Assessment Details', params: {id: props.row.id}}">
                     <q-icon :color="props.row?.['isActive'] ? 'grey-7' : 'grey'" :name="props.row?.['isActive'] ? 'check_circle' : 'highlight_off'"
                             class="q-mx-auto" size="sm"/>
                   </router-link>
                 </q-td>
                 <q-td>
-                  <q-item dense>
+                  <q-item dense :to="{name: 'Organisation Details', params: {id: props.row?.organisation?.id}}" target="_blank">
                     <q-item-section thumbnail>
                       <q-avatar color="teal-1" round>
                         <q-img v-if="props.row?.['organisation']?.['logo']" :ratio="1"

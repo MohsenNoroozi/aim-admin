@@ -109,6 +109,11 @@ input:-webkit-autofill:active {
   white-space: nowrap;
   overflow: hidden;
 }
+.section-title {
+  font-size: 1rem;
+  font-weight: bold;
+  line-height: 2rem;
+}
 .no-decoration {
   text-decoration: none !important;
   color: inherit !important;
@@ -120,6 +125,10 @@ input:-webkit-autofill:active {
 
 .border-dashed {
   border: 1px dashed !important;
+}
+
+.opacity-40 {
+  opacity: 40% !important;
 }
 
 .img-bg {
@@ -140,4 +149,65 @@ input:-webkit-autofill:active {
   background-repeat: no-repeat;
   background-position: center right;
   filter: grayscale(100%) opacity(.15);
+}
+
+/* Ribbon */
+.ribbon-wrapper {
+  position: relative;
+  margin: 0 -16px;
+  padding: 8px 16px 8px 32px;
+
+  &:nth-of-type(odd) {
+    background-color: rgba($grey-4, .3);
+  }
+}
+.ribbon-arrow {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -6px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 1px 6px 5px 0;
+  border-color: transparent transparent $grey-5 transparent;
+  transform: rotate(-90deg);
+}
+.ribbon {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  background-color: $grey-5;
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+  padding: 5px 24px;
+  border-radius: 0 0 8px 8px !important;
+  z-index: 1;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  transition: background-color 1s ease-in-out, color .5s ease-in-out;
+
+  &::after {
+    @extend .ribbon-arrow;
+  }
+}
+.ribbon-vertical {
+  @extend .ribbon;
+  top: -6px;
+  left: unset;
+  right: 24px;
+  padding: 3px 16px;
+  transform: rotate(0deg);
+
+  &::before {
+    @extend .ribbon-arrow;
+  }
+
+  &::after {
+    @extend .ribbon-arrow;
+    left: unset;
+    right: -6px;
+    transform: rotate(0deg);
+  }
 }

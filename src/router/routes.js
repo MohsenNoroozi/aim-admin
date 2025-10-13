@@ -117,7 +117,7 @@ const routes = [
               {
                 path: 'details',
                 name: 'Assessment Details',
-                component: () => import('pages/Assessment/AssessmentPage.vue'),
+                component: () => import('pages/Assessment/AssessmentDetails.vue'),
                 meta: {menuItem: 'Assessment List',}
               },
             ],

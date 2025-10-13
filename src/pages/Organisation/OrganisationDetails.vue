@@ -3,7 +3,7 @@
     <div class="col-12 col-md-auto">
       <q-card style="min-width:256px">
         <q-card-section>
-          <div class="text-subtitle1 text-bold">Logo</div>
+          <div class="section-title">Logo</div>
           <UserAvatar
             :avatar="organisation?.logo"
             :loading="loading === 'getOrganisation' || loading === 'updateLogo'"
@@ -21,9 +21,7 @@
     <div class="col-12 col-md">
       <q-card class="q-mb-md">
         <q-card-section>
-          <div class="text-subtitle1 text-bold">General</div>
-        </q-card-section>
-        <q-card-section>
+          <div class="section-title">General</div>
           <q-input v-model="organisation.name" :loading="loading === 'update-name'" bottom-slots debounce="750" filled
                    input-class="text-h6 text-bold"
                    label="Name" @update:model-value="updateOrganisation('name')"/>
@@ -33,9 +31,7 @@
       </q-card>
       <q-card class="q-mb-md">
         <q-card-section>
-          <div class="text-subtitle1 text-bold">Social</div>
-        </q-card-section>
-        <q-card-section>
+          <div class="section-title">Social</div>
           <div class="row q-col-gutter-md">
             <div v-for="field in socialFields" :key="field.name" class="col-12 col-md-6">
               <q-input
