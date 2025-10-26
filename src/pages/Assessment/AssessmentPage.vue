@@ -61,7 +61,7 @@
       <div class="q-px-md q-px-sm-lg q-px-md-xl">
         <q-tabs outside-arrows mobile-arrows active-color="primary" indicator-color="primary" no-caps stretch align="left">
           <q-route-tab :ripple="false" :to="{name: 'Assessment Overview'}" label="Overview" exact replace/>
-          <q-route-tab :ripple="false" :to="{name: 'Assessment Questionary'}" label="Questionary" exact replace/>
+          <q-route-tab :ripple="false" :to="{name: 'Assessment Questionnaire'}" label="Questionnaire" exact replace/>
           <q-route-tab :ripple="false" :to="{name: 'Assessment Details'}" label="Settings" exact replace/>
         </q-tabs>
       </div>
@@ -89,6 +89,7 @@ const assessment = ref({
   startsAt: '',
   expiresAt: '',
   description: '',
+  pages: []
 })
 
 const now = new Date()
