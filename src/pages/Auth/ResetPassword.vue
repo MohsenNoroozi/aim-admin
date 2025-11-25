@@ -95,7 +95,7 @@ import {computed, onMounted, ref} from 'vue'
 import {useQuasar} from 'quasar'
 import {useRoute} from 'vue-router'
 import {useUserStore} from "stores/user-store.js"
-import {api, web} from 'src/boot/xhr.js'
+import {api, web} from 'boot/xhr.js'
 import AnimatedCheckmark from "components/AnimatedCheckmark.vue"
 
 const

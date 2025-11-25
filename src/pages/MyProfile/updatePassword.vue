@@ -58,7 +58,7 @@
 <script setup>
 import {computed, ref} from 'vue'
 import {useQuasar} from 'quasar'
-import {api} from 'src/boot/xhr.js'
+import {api} from 'boot/xhr.js'
 
 const
   $q = useQuasar(),

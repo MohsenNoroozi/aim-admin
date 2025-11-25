@@ -1,6 +1,6 @@
 import {ref} from 'vue'
 import {defineStore} from 'pinia'
-import {api} from 'src/boot/xhr.js'
+import {api} from 'boot/xhr.js'
 
 export const useUserStore = defineStore('user', () => {
   const user = ref(null)

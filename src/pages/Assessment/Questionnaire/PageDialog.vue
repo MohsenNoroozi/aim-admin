@@ -1,7 +1,7 @@
 <template>
   <q-dialog v-model="model">
     <q-card style="min-width:30vw;max-width:400px">
-      <q-card-section class="text-h6">Update Page</q-card-section>
+      <q-card-section class="text-h6">Page Settings</q-card-section>
 
       <q-form @submit.prevent="submit">
         <q-card-section class="q-gutter-md">
@@ -11,7 +11,7 @@
         </q-card-section>
 
         <q-card-actions>
-          <q-btn :loading="loading === 'deletePage'" color="negative" label="Delete" outline icon="delete" @click="confirmPageDelete"/>
+          <q-btn :loading="loading === 'deletePage'" color="negative" label="Delete" flat icon="delete" @click="confirmPageDelete"/>
           <q-space/>
           <q-btn v-close-popup flat label="Cancel"/>
           <q-btn :loading="loading === 'updatePage'" color="primary" label="Save" icon="save" type="submit"/>
@@ -60,15 +60,15 @@ const confirmPageDelete = () => {
   $q.dialog({
     component: CustomDialogComponent,
     componentProps: {
-      title: `Are you sure you want to delete this page?`,
+      title: 'Are you sure you want to delete this page?',
     }
   }).onOk(() => {
     loading.value = 'deletePage'
     api()
       .delete(`/pages/${page.id}`)
       .then(() => {
-        $q.notify({type: "positive", message: 'Page deleted successfully'})
         emit('delete', page)
+        $q.notify({type: "positive", message: 'Page deleted successfully'})
         model.value = false
       })
       .finally(() => loading.value = '')

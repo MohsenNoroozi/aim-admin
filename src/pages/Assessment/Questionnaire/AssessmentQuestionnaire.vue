@@ -1,6 +1,6 @@
 <template>
   <div class="column fit">
-    <q-card v-if="$q.screen.gt.sm" class="row no-wrap q-gutter-none" style="height: calc(100vh - 384px);">
+    <q-card v-if="$q.screen.gt.sm" class="row no-wrap q-gutter-none" style="height: calc(100vh - 380px);">
       <div id="tab-wrapper" class="col-auto rounded-borders column">
         <q-toolbar class="col-auto q-px-md q-py-sm">
           <div>Pages</div>
@@ -36,26 +36,34 @@
             <q-item-section side>
               <div>
                 <q-chip v-if="!p.isActive" label="Inactive" color="grey-5" size="sm" text-color="grey-9" icon="unpublished" />
-                <q-btn dense flat icon="more_vert" round @click="openPageDialog(p)" />
+                <q-btn dense flat icon="settings" round @click="openPageDialog(p)" />
               </div>
             </q-item-section>
           </q-item>
 
-          <q-list class="rounded-borders">
-            <q-card v-for="(q, idx) in p.questions" :key="q.id" class="q-mb-md bg-grey-2">
-              <question-item
-                v-model="p.questions[idx]"
-                :is-new="!!q._isNew"
-                @delete="onDeleteQuestion(p, idx)"
-                @duplicate="onDuplicateQuestion(p, idx)"
-                @first-edit="onQuestionFirstEdit(p, idx)"
-              />
-            </q-card>
-          </q-list>
+          <q-list class="rounded-borders q-mb-md">
+            <question-item v-for="(q, idx) in p.questions" :key="q.id"
+              v-model="p.questions[idx]"
+              :page-id="p.id"
+              @delete="p.questions.splice(idx, 1)"
+              @duplicate="v => p.questions.splice(v?.position ? (v.position - 1) : (idx + 1), 0, { ...v })"
+            />
 
-          <div v-if="(p.questions || []).length === 0" class="q-pa-md text-grey">
-            Start typing in the blank question to add your first one.
-          </div>
+            <div class="q-pb-md">
+              <q-input
+                v-model="newQuestion.text"
+                :debounce="1500"
+                :loading="loading === 'createQuestion'"
+                outlined
+                placeholder="New question…"
+                @update:model-value="createQuestion(p)"
+              >
+                <template #loading>
+                  <q-spinner-ios color="grey" size="sm"/>
+                </template>
+              </q-input>
+            </div>
+          </q-list>
         </q-tab-panel>
       </q-tab-panels>
     </q-card>
@@ -66,7 +74,6 @@
       @save="updatePage"
       @delete="deletePage"
     />
-
   </div>
 </template>
 
@@ -74,8 +81,8 @@
 import {nextTick, reactive, ref, toRefs} from 'vue'
 import { useQuasar } from 'quasar'
 import {api} from "boot/xhr.js"
-import QuestionItem from 'pages/Assessment/Questionnaire/AssessmentQuestionItem.vue'
 import PageDialog from "pages/Assessment/Questionnaire/PageDialog.vue"
+import QuestionItem from 'pages/Assessment/Questionnaire/QuestionItem.vue'
 
 const props = defineProps({
   assessment: { type: Object, required: true }
@@ -84,11 +91,21 @@ const props = defineProps({
 const $q = useQuasar()
 const loading = ref('')
 const activeTab = ref(0)
-
 const pageDialog = reactive({
   show: false,
   page: {id: '', title: '', description: '', isActive: true},
 })
+const newQuestion = reactive({text: ''})
+
+const openPageDialog = page => {
+  pageDialog.page = {
+    id: page?.id || null,
+    title: page?.title || '',
+    description: page?.description || '',
+    isActive: page.isActive,
+  }
+  pageDialog.show = true
+}
 
 const createPage = () => {
   const pages = assessment.value?.pages ?? []
@@ -105,16 +122,6 @@ const createPage = () => {
       })
     })
     .finally(() => loading.value = '')
-}
-
-const openPageDialog = page => {
-  pageDialog.page = {
-    id: page?.id || null,
-    title: page?.title || '',
-    description: page?.description || '',
-    isActive: page.isActive,
-  }
-  pageDialog.show = true
 }
 
 const updatePage = page => {
@@ -134,6 +141,17 @@ const deletePage = page => {
     activeTab.value = (i > 0) ? (i -1) : 0
   }
 }
+
+const createQuestion = p => {
+  loading.value = 'createQuestion'
+  api()
+    .post(`/pages/${p.id}/questions`, {text: newQuestion.text})
+    .then(r => {
+      (p.questions ??= []).push(r.data)
+      newQuestion.text = ''
+    })
+    .finally(() => loading.value = '')
+}
 </script>
 
 <style scoped lang="scss">
@@ -146,5 +164,8 @@ const deletePage = page => {
 #tab-list {
   background-color: $grey-1;
   border-radius: 0 0 0 20px !important;
+}
+.q-tab-panels {
+  border-radius: 0 20px 20px 0 !important;
 }
 </style>

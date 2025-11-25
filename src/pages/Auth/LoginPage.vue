@@ -66,7 +66,7 @@
 import {ref} from 'vue'
 import {useQuasar} from 'quasar'
 import {useRouter} from 'vue-router'
-import {api, web} from 'src/boot/xhr.js'
+import {api, web} from 'boot/xhr.js'
 import AnimatedCheckmark from "components/AnimatedCheckmark.vue"
 
 const
