@@ -19,10 +19,8 @@
 
         <div class="row reverse q-px-md q-pt-sm">
           <div class="col-12 col-md-auto text-right">
-            <q-btn color="primary" class="q-my-md">
-              <div>Preview
-                <q-icon name="open_in_new" right size="xs"/>
-              </div>
+            <q-btn color="primary" class="q-my-md" @click="openFormattedURL(assessmentUrl)" no-caps>
+              <div>View as Participant <q-icon name="open_in_new" right size="xs" /></div>
             </q-btn>
           </div>
           <div class="col-12 col-md">
@@ -79,6 +77,7 @@
 import {computed, onMounted, ref} from "vue"
 import {useRoute} from "vue-router"
 import {api} from "boot/xhr.js"
+import {openFormattedURL} from "boot/helper.js";
 
 const route = useRoute()
 const loading = ref('')
@@ -104,6 +103,12 @@ const status = computed(() => {
     return 'Expired'
   }
   return 'Active'
+})
+
+const assessmentUrl = computed(() => {
+  const base = import.meta.env.VITE_APP_USER_URL
+  const path = `/assessment/${assessment.value?.['uuid']}/pages`
+  return new URL(path, base).toString()
 })
 
 onMounted(() => {

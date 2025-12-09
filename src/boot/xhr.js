@@ -57,7 +57,7 @@ export const web = () => {
 
 export const api = () => {
   let api = axios.create({
-    baseURL: baseUrl + '/api/',
+    baseURL: baseUrl + '/api/admin/',
     withCredentials: true,
     withXSRFToken: true,
     headers: {
