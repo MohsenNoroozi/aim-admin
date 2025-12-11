@@ -46,7 +46,7 @@
               v-model="p.questions[idx]"
               :page-id="p.id"
               @delete="p.questions.splice(idx, 1)"
-              @duplicate="v => p.questions.splice(v?.position ? (v.position - 1) : (idx + 1), 0, { ...v })"
+              @duplicate="v => p.questions.splice((idx + 1), 0, { ...v })"
             />
 
             <div class="q-pb-md">

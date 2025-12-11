@@ -184,10 +184,7 @@ const duplicateQuestion = () => {
   }).onOk(() => {
     loading.value = 'duplicateQuestion'
     api()
-      .post(`/pages/${props.pageId}/questions`, {
-        text: local.text,
-        position: (local?.position ?? 0) + 1,
-      })
+      .post(`/questions/${local.id}/duplicate`)
       .then(r => {
         emit('duplicate', r.data)
         $q.notify({type: "positive", message: 'Question duplicated successfully'})
