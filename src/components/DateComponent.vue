@@ -1,5 +1,5 @@
 <template>
-  <q-input filled v-model="localDate" mask="##/##/####" :rules="dateRule" input-class="text-center text-h5 text-weight-bold" hide-bottom-space clearable debounce="500" @update:model-value="emitUpdate()">
+  <q-input filled v-model="localDate" mask="##/##/####" :rules="dateRule" input-class="text-center text-h5 text-bold" hide-bottom-space clearable debounce="500" @update:model-value="emitUpdate()">
     <template v-slot:append>
       <q-icon name="event" class="cursor-pointer">
         <q-popup-proxy cover transition-show="scale" transition-hide="scale" @show="proxyDate = (localDate || date.formatDate(new Date(), 'DD/MM/YYYY'))">

@@ -1,6 +1,6 @@
 <template>
-  <div class="row q-col-gutter-lg reverse">
-    <div class="col-12 col-md-auto">
+  <div class="row q-col-gutter-md reverse">
+    <div class="col-12 col-sm-6 col-md-auto">
       <q-card class="q-mb-md">
         <q-card-section class="text-center">
           <div class="text-left section-title">Status</div>
@@ -22,23 +22,55 @@
             :model-value="assessment?.['startsAt'] ?? null"
             @update:model-value="v => updateAssessment('startsAt', v)"
             :loading="loading === 'update-startsAt'"
-            style="width:300px"
           />
         </q-card-section>
       </q-card>
-      <q-card>
+      <q-card class="q-mb-md">
         <q-card-section>
           <div class="section-title">Duo to</div>
           <DateComponent
             :model-value="assessment?.['expiresAt'] ?? null"
             @update:model-value="v => updateAssessment('expiresAt', v)"
             :loading="loading === 'update-expiresAt'"
-            style="width:300px"
+
           />
         </q-card-section>
       </q-card>
+      <q-card class="q-mb-md">
+        <q-card-section>
+          <div class="section-title">
+            Estimated Duration
+            <q-spinner-ios v-if="loading === 'update-estimatedDuration'" class="q-mx-xs" size="11px"  />
+          </div>
+          <div class="field-width">
+            <q-input
+              :model-value="assessment?.['estimatedDuration']"
+              @update:model-value="v => {localEstDuration = Number(v);debouncedUpdateAssessment('estimatedDuration', v)}"
+              input-class="text-center text-h5 text-bold"
+              class="q-mt-sm"
+              type="number"
+              filled
+              :min="0"
+              :max="120"
+              :debounce="100"
+              suffix="min"
+            />
+            <q-slider
+              :model-value="localEstDuration ?? 0"
+              @change="v => {assessment['estimatedDuration'] = Number(v);updateAssessment('estimatedDuration', v)}"
+              :min="0"
+              :max="120"
+              :step="5"
+              label
+            />
+            <div class="text-caption text-grey-7 q-mt-xs">
+              Optional. Participants are not time-limited
+            </div>
+          </div>
+        </q-card-section>
+      </q-card>
     </div>
-    <div class="col-12 col-md">
+    <div class="col-12 col-sm-6 col-md">
       <q-card class="q-mb-md">
         <q-card-section>
           <div class="section-title">General</div>
@@ -64,8 +96,8 @@
 </template>
 
 <script setup>
-import {ref, toRefs} from "vue"
-import {useQuasar} from "quasar"
+import {nextTick, ref, toRefs, watch} from "vue"
+import {debounce, useQuasar} from "quasar"
 import {useRouter} from "vue-router"
 import {api} from "boot/xhr.js"
 import AssessmentTips from "pages/Assessment/AssessmentTips.vue"
@@ -83,6 +115,7 @@ const props = defineProps({
 const $q = useQuasar()
 const router = useRouter()
 const loading = ref('')
+const localEstDuration = ref(props.assessment?.estimatedDuration ?? null)
 
 const changeIsActive = () => {
   const status = assessment.value?.['isActive'] ?? true
@@ -96,18 +129,6 @@ const changeIsActive = () => {
       color: 'primary',
     }
   }).onOk(() => updateAssessment('isActive', !status))
-}
-
-const updateAssessment = (field, v) => {
-  loading.value = `update-${field}`
-  api()
-    .put(`assessments/${assessment.value['id']}`, {[field]: v})
-    .then(r => {
-      assessment.value[field] = r.data?.[field] ?? null
-      if (field === 'organisationId') {assessment.value.organisation = r.data?.organisation ?? {}}
-      $q.notify({type: "positive", message: 'Assessment updated successfully'})
-    })
-    .finally(() => loading.value = '')
 }
 
 const confirmAssessmentDelete = () => {
@@ -127,4 +148,29 @@ const confirmAssessmentDelete = () => {
       .finally(() => loading.value = '')
   })
 }
+
+const updateAssessment = (field, v) => {
+  loading.value = `update-${field}`
+  api()
+    .put(`assessments/${assessment.value['id']}`, {[field]: v})
+    .then(r => {
+      assessment.value[field] = r.data?.[field] ?? null
+      if (field === 'organisationId') {assessment.value.organisation = r.data?.organisation ?? {}}
+      $q.notify({type: "positive", message: 'Assessment updated successfully'})
+    })
+    .finally(() => loading.value = '')
+}
+
+const debouncedUpdateAssessment = debounce(updateAssessment, 1200)
+
+watch(() => assessment.value['estimatedDuration'], v => nextTick(() => localEstDuration.value = Number(v ?? 0)), {immediate: true})
 </script>
+
+<style lang="scss" scoped>
+@media (min-width: 1024px) {
+  .col-md-auto {
+    width: 350px;
+  }
+}
+
+</style>
