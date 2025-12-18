@@ -88,7 +88,8 @@ const assessment = ref({
   startsAt: '',
   expiresAt: '',
   description: '',
-  pages: []
+  pages: [],
+  tips: []
 })
 
 const now = new Date()
@@ -107,7 +108,7 @@ const status = computed(() => {
 
 const assessmentUrl = computed(() => {
   const base = import.meta.env.VITE_APP_USER_URL
-  const path = `/assessment/${assessment.value?.['uuid']}/pages`
+  const path = `/assessment/${assessment.value?.['uuid']}/introduction`
   return new URL(path, base).toString()
 })
 

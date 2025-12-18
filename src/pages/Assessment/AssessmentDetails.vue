@@ -52,37 +52,13 @@
             <div class="col-12 col-md-6">
               <OrganisationFilter :model-value="assessment.organisation?.id" @update:model-value="v => updateAssessment('organisationId', v)" :hide-dropdown-icon="false" :clearable="false" />
             </div>
-            <div class="col-12">
-              <div class="text-subtitle2 q-mb-xs q-px-md" style="color:rgba(0,0,0,.6)">Introduction</div>
-              <q-editor
-                :model-value="assessment?.intro ?? ''"
-                @update:model-value="v => localIntro = v"
-                :toolbar="[
-                    [
-                      { label: $q.lang.editor.align, icon: $q.iconSet.editor.align, fixedLabel: true, options: ['left', 'center', 'right', 'justify'] },
-                      'unordered', 'ordered', 'outdent', 'indent'
-                    ],
-                    ['bold', 'italic', 'strike', 'underline', 'subscript', 'superscript'],
-                    ['hr', 'link'],
-                    [
-                      {label: $q.lang.editor.formatting, icon: $q.iconSet.editor.formatting, list: 'no-icons', options: ['p', 'h6', 'h5', 'h4', 'h3', 'h2', 'h1', 'code']},
-                      'removeFormat'
-                    ],
-                    ['save']
-                  ]"
-                height="256px"
-                placeholder="Type your text here"
-              >
-                <template v-slot:save>
-                  <q-btn color="primary" icon="save" label="Save" padding="2px 8px" size="12px" @click="updateAssessment('intro', localIntro)"/>
-                </template>
-              </q-editor>
-            </div>
           </div>
         </q-card-section>
       </q-card>
-      <q-btn :loading="loading === 'deleteAssessment'" color="negative" icon="delete" label="Delete Assessment" outline
-             @click="confirmAssessmentDelete"/>
+
+      <AssessmentTips :assessment="assessment" />
+
+      <q-btn :loading="loading === 'deleteAssessment'" color="negative" icon="delete" label="Delete Assessment" outline @click="confirmAssessmentDelete"/>
     </div>
   </div>
 </template>
@@ -92,6 +68,7 @@ import {ref, toRefs} from "vue"
 import {useQuasar} from "quasar"
 import {useRouter} from "vue-router"
 import {api} from "boot/xhr.js"
+import AssessmentTips from "pages/Assessment/AssessmentTips.vue"
 import DateComponent from "components/DateComponent.vue"
 import OrganisationFilter from "components/Filter/OrganisationFilter.vue"
 import CustomDialogComponent from "components/customDialogComponent.vue"
@@ -106,7 +83,6 @@ const props = defineProps({
 const $q = useQuasar()
 const router = useRouter()
 const loading = ref('')
-const localIntro = ref('')
 
 const changeIsActive = () => {
   const status = assessment.value?.['isActive'] ?? true
