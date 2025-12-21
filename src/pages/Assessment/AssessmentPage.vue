@@ -60,6 +60,7 @@
         <q-tabs outside-arrows mobile-arrows active-color="primary" indicator-color="primary" no-caps stretch align="left">
           <q-route-tab :ripple="false" :to="{name: 'Assessment Overview'}" label="Overview" exact replace/>
           <q-route-tab :ripple="false" :to="{name: 'Assessment Questionnaire'}" label="Questionnaire" exact replace/>
+          <q-route-tab :ripple="false" :to="{name: 'Assessment Maturity Levels'}" label="Maturity Levels" exact replace/>
           <q-route-tab :ripple="false" :to="{name: 'Assessment Details'}" label="Settings" exact replace/>
         </q-tabs>
       </div>
