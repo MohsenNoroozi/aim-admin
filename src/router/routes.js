@@ -121,9 +121,9 @@ const routes = [
                 meta: {menuItem: 'Assessment List',}
               },
               {
-                path: 'maturity-levels',
-                name: 'Assessment Maturity Levels',
-                component: () => import('pages/Assessment/AssessmentMaturityLevels.vue'),
+                path: 'categories',
+                name: 'Assessment Categories',
+                component: () => import('pages/Assessment/AssessmentCategories.vue'),
                 meta: {menuItem: 'Assessment List',}
               },
               {

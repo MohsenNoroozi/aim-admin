@@ -34,9 +34,16 @@
               <q-item-label caption>{{ p?.title ?? '' }}</q-item-label>
             </q-item-section>
             <q-item-section side>
-              <div>
+              <div class="row">
+                <PillarFilter
+                    v-model="p.pillar"
+                    @update:model-value="updatePillar(p)"
+                    :assessment-id="assessment?.id"
+                    dense filled hide-bottom-space
+                    style="width:208px"
+                />
                 <q-chip v-if="!p.isActive" label="Inactive" color="grey-5" size="sm" text-color="grey-9" icon="unpublished" />
-                <q-btn dense flat icon="settings" round @click="openPageDialog(p)" />
+                <q-btn dense flat icon="settings" round @click="openPageDialog(p)" class="q-ml-sm" />
               </div>
             </q-item-section>
           </q-item>
@@ -83,6 +90,7 @@ import { useQuasar } from 'quasar'
 import {api} from "boot/xhr.js"
 import PageDialog from "pages/Assessment/Questionnaire/PageDialog.vue"
 import QuestionItem from 'pages/Assessment/Questionnaire/QuestionItem.vue'
+import PillarFilter from "components/Filter/PillarFilter.vue";
 
 const props = defineProps({
   assessment: { type: Object, required: true }
@@ -124,12 +132,24 @@ const createPage = () => {
     .finally(() => loading.value = '')
 }
 
+const updatePillar = page => {
+  loading.value = 'updatePillar'
+  console.log('page?.pillar', page?.pillar)
+  api()
+      .put(`/pages/${page.id}`, {pillarId: page?.pillar})
+      .then(() => {
+        $q.notify({type: "positive", message: 'Pillar updated successfully'})
+      })
+      .finally(() => loading.value = '')
+}
+
 const updatePage = page => {
   const i = (assessment.value?.pages ?? []).findIndex(p => p.id === page.id)
   if (i !== -1) Object.assign(assessment.value.pages[i], {
     id: page?.id || null,
     title: page?.title || '',
     description: page?.description || '',
+    pillar: page.pillar ?? null,
     isActive: page.isActive,
   })
 }

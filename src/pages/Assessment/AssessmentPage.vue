@@ -19,7 +19,7 @@
 
         <div class="row reverse q-px-md q-pt-sm">
           <div class="col-12 col-md-auto text-right">
-            <q-btn color="primary" class="q-my-md" @click="openFormattedURL(assessmentUrl)" no-caps>
+            <q-btn color="primary" class="q-my-md" @click="openFormattedURL(assessmentUrl)" no-caps :href="assessmentUrl">
               <div>View as Participant <q-icon name="open_in_new" right size="xs" /></div>
             </q-btn>
           </div>
@@ -60,7 +60,7 @@
         <q-tabs outside-arrows mobile-arrows active-color="primary" indicator-color="primary" no-caps stretch align="left">
           <q-route-tab :ripple="false" :to="{name: 'Assessment Overview'}" label="Overview" exact replace/>
           <q-route-tab :ripple="false" :to="{name: 'Assessment Questionnaire'}" label="Questionnaire" exact replace/>
-          <q-route-tab :ripple="false" :to="{name: 'Assessment Maturity Levels'}" label="Maturity Levels" exact replace/>
+          <q-route-tab :ripple="false" :to="{name: 'Assessment Categories'}" label="Pillars & Levels" exact replace/>
           <q-route-tab :ripple="false" :to="{name: 'Assessment Details'}" label="Settings" exact replace/>
         </q-tabs>
       </div>
