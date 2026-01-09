@@ -9,10 +9,10 @@
       </div>
     </q-card-section>
 
-    <q-separator />
+    <q-separator/>
 
     <q-card-section v-if="loading" class="q-pa-md">
-      <q-skeleton height="520px" />
+      <q-skeleton height="520px"/>
     </q-card-section>
 
     <q-card-section v-else-if="pillars.length === 0" class="q-pa-md">
@@ -35,36 +35,14 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, nextTick } from 'vue'
-import { api } from 'boot/xhr'
-import { useRoute } from 'vue-router'
+import {ref, computed, onMounted, nextTick} from 'vue'
+import {api} from 'boot/xhr'
+import {useRoute} from 'vue-router'
 
 const route = useRoute()
-
 const loading = ref(false)
 const pillars = ref([])
 const chartKey = ref(0)
-
-const fetchData = async () => {
-  loading.value = true
-  try {
-    const r = await api().get(`/assessments/${route.params?.id}/overview/pillars-performance`)
-    pillars.value = (r?.data?.pillars ?? [])
-  } finally {
-    loading.value = false
-    await nextTick()
-    chartKey.value++ // first visible render animates
-  }
-}
-
-onMounted(fetchData)
-
-const categories = computed(() => pillars.value.map(p => p.name))
-const percents = computed(() => pillars.value.map(p => Number(p.avgPercent ?? 0)))
-
-const chartSeries = computed(() => [
-  { name: 'Avg score (%)', data: percents.value },
-])
 
 const tooltipFormatter = (val, ctx) => {
   const idx = ctx.dataPointIndex
@@ -74,14 +52,23 @@ const tooltipFormatter = (val, ctx) => {
   return `${Number(val).toFixed(2)}%${level}${rank}`
 }
 
+const chartSeries = computed(() => [{
+  name: 'Avg score (%)',
+  data: pillars.value,
+  parsing: {
+    x: 'name',
+    y: 'avgPercent'
+  }
+}])
+
 const radarOptions = computed(() => ({
   chart: {
-    toolbar: { show: false },
+    toolbar: {show: false},
     animations: {
       enabled: true,
       speed: 900,
-      animateGradually: { enabled: true, delay: 120 },
-      dynamicAnimation: { enabled: true, speed: 650 },
+      // animateGradually: {enabled: true, delay: 120},
+      // dynamicAnimation: {enabled: true, speed: 650},
     },
     fontFamily: 'inherit',
     // reduce internal offsets that make radar look "small"
@@ -89,12 +76,11 @@ const radarOptions = computed(() => ({
     offsetY: 0,
   },
 
-  stroke: { width: 2 },
-  fill: { opacity: 0.18 },
-  markers: { size: 4, hover: { size: 6 } },
+  stroke: {width: 2},
+  fill: {opacity: 0.18},
+  markers: {size: 4, hover: {size: 6}},
 
   xaxis: {
-    categories: categories.value,
     labels: {
       // make pillar titles bolder + darker
       style: {
@@ -128,7 +114,7 @@ const radarOptions = computed(() => ({
       polygons: {
         strokeColors: 'rgba(0,0,0,0.08)',
         connectorColors: 'rgba(0,0,0,0.08)',
-        fill: { colors: ['transparent'] },
+        fill: {colors: ['transparent']},
       },
     },
   },
@@ -143,11 +129,23 @@ const radarOptions = computed(() => ({
     },
   },
 
-  dataLabels: { enabled: false },
+  dataLabels: {enabled: false},
 
-  tooltip: { y: { formatter: tooltipFormatter } },
-  legend: { show: true, position: 'top' },
+  tooltip: {y: {formatter: tooltipFormatter}},
+  legend: {show: true, position: 'top'},
 }))
+
+onMounted(() => {
+  loading.value = true
+  api()
+      .get(`/assessments/${route.params?.id}/overview/pillars-performance`)
+      .then(r => pillars.value = (r?.data?.pillars ?? []))
+      .finally(() => {
+        loading.value = false
+        nextTick()
+        chartKey.value++ // first visible render animates
+      })
+})
 </script>
 
 <style scoped>
