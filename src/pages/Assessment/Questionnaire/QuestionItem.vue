@@ -24,20 +24,22 @@
 
       <div>
         <q-toolbar>
-          <q-space />
+          <q-space/>
           <q-btn-group flat push class="q-px-md">
-            <q-select
-              v-model="local.weight"
-              name="weight"
-              label="Weight"
-              dense
-              borderless
-              options-cover
-              hide-dropdown-icon
-              style="width:48px"
-              option-label="Weight"
-              :options="Array.from({ length: 10 }, (_, i) => i + 1)"
-              @update:model-value="updateQuestion"
+            <q-input
+                v-model="local.weight"
+                type="number"
+                label="weight"
+                name="weight"
+                dense
+                borderless
+                options-cover
+                hide-dropdown-icon
+                style="width:48px"
+                min="0"
+                max="5"
+                step="0.01"
+                @update:model-value="debouncedUpdateQuestion"
             />
             <q-separator vertical inset spaced />
             <q-btn round flat color="grey" size="md" icon="content_copy" :loading="loading === 'duplicateQuestion'" @click="duplicateQuestion">
