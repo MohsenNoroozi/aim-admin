@@ -26,20 +26,62 @@
         <q-toolbar>
           <q-space/>
           <q-btn-group flat push class="q-px-md">
+            <q-chip class="q-ma-none q-pa-none q-px-md" size="lg" clickable style="background-color: rgba(0, 0, 0, 0.05) !important;">
+              <div class="relative-position">
+                <div class="q-field__label absolute" style="font-size:14px;transform:translateY(-30%) scale(0.75);top:10px">Maturity</div>
+                <div style="padding: 14px 0 2px;font-size:14px;min-width:48px">
+                  <template v-if="local?.maturityThreshold && local.maturityPillar?.name">
+                    {{ numberFormat(local.maturityThreshold, 2) }}<span class="text-grey q-px-sm">|</span>{{ local.maturityPillar?.name }}
+                  </template>
+                  <div v-else class="text-grey">Not Set</div>
+                </div>
+              </div>
+              <q-popup-edit :model-value="local.maturityThreshold" fit cover transition-hide="scale" transition-show="scale" style="width:300px;max-width:90vw" @show="proxyMaturity.threshold = local.maturityThreshold; proxyMaturity.pillar = local.maturityPillar">
+                <q-input
+                    v-model="proxyMaturity.threshold"
+                    label="Maturity Threshold"
+                    filled flat dense
+                    class="q-mb-sm"
+                    clearable
+                    type="number"
+                    :min="0"
+                    :max="5"
+                    :step="0.01"
+                />
+                <PillarFilter
+                    v-model="proxyMaturity.pillar"
+                    label="Maturity Pillar"
+                    :assessment-id="1"
+                    filled flat dense
+                    class="q-mb-sm"
+                />
+                <q-banner rounded dense  class="text-caption q-mb-md">
+                  If the score is less than
+                  <q-chip dense color="grey" text-color="white" :label="proxyMaturity.threshold ? numberFormat(proxyMaturity.threshold, 2) : '' " style="min-width:38px" />
+                  consider it as
+                  <q-chip dense color="grey" text-color="white" :label="proxyMaturity.pillar?.name ?? ''" class="ellipsis" style="min-width:76px;max-width:120px" />
+                </q-banner>
+                <div class="text-right">
+                  <q-btn label="Cancel" rounded dense flat padding="2px 12px" v-close-popup />
+                  <q-btn label="Save" icon="save" color="primary" rounded dense padding="2px 12px" :loading="loading === 'updateQuestion'" v-close-popup @click="updateQuestionMaturity" />
+                </div>
+              </q-popup-edit>
+            </q-chip>
+            <q-separator vertical inset spaced />
             <q-input
-                v-model="local.weight"
-                type="number"
-                label="weight"
-                name="weight"
-                dense
-                borderless
-                options-cover
-                hide-dropdown-icon
-                style="width:48px"
-                min="0"
-                max="5"
-                step="0.01"
-                @update:model-value="debouncedUpdateQuestion"
+              v-model="local.weight"
+              type="number"
+              label="Weight"
+              name="weight"
+              dense
+              filled
+              options-cover
+              hide-dropdown-icon
+              style="width:72px"
+              :min="0"
+              :max="5"
+              :step="0.01"
+              @update:model-value="debouncedUpdateQuestion"
             />
             <q-separator vertical inset spaced />
             <q-btn round flat color="grey" size="md" icon="content_copy" :loading="loading === 'duplicateQuestion'" @click="duplicateQuestion">
@@ -128,7 +170,9 @@
 import {reactive, watch, ref} from 'vue'
 import {useQuasar, debounce} from "quasar"
 import {api} from '/src/boot/xhr.js'
+import {numberFormat} from "boot/helper.js"
 import CustomDialogComponent from "components/customDialogComponent.vue"
+import PillarFilter from "components/Filter/PillarFilter.vue"
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -138,7 +182,8 @@ const emit = defineEmits(['update:modelValue', 'delete', 'duplicate'])
 
 const $q = useQuasar()
 const loading = ref('')
-const local = reactive({ id: '', text: '', position: 0, weight: 1, responseOptions: [] })
+const local = reactive({ id: '', text: '', position: 0, weight: 1, maturityThreshold: null, maturityPillar: null, responseOptions: [] })
+const proxyMaturity = reactive({ threshold: '', pillar: {id: null, name: ''} })
 const showCheck = ref(false)
 const addOptionDialog = ref(false)
 const newOption = reactive({label: '', score: 0})
@@ -147,7 +192,12 @@ const updateQuestion = () => {
   if (!local.text) return
   loading.value = 'updateQuestion'
   api()
-    .put(`/questions/${local.id}`, { text: local.text, weight: local.weight })
+    .put(`/questions/${local.id}`, {
+      text: local.text,
+      weight: local.weight,
+      maturityThreshold: local?.maturityThreshold ?? null,
+      maturityPillarId: local?.maturityPillar?.id ?? null,
+    })
     .then(r => emit('update:modelValue', r.data))
     .finally(() => {
       loading.value = ''
@@ -155,6 +205,12 @@ const updateQuestion = () => {
     })
 }
 const debouncedUpdateQuestion = debounce(updateQuestion, 1500)
+
+const updateQuestionMaturity = () => {
+  local.maturityThreshold = proxyMaturity.threshold
+  local.maturityPillar = proxyMaturity.pillar
+  updateQuestion()
+}
 
 const deleteQuestion = () => {
   $q.dialog({

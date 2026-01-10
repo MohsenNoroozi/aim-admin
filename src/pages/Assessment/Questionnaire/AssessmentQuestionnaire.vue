@@ -1,6 +1,6 @@
 <template>
   <div class="column fit">
-    <q-card v-if="$q.screen.gt.sm" class="row no-wrap q-gutter-none" style="height: calc(100vh - 380px);">
+    <q-card v-if="$q.screen.gt.sm" class="row no-wrap q-gutter-none" style="height:calc(100vh - 370px);">
       <div id="tab-wrapper" class="col-auto rounded-borders column">
         <q-toolbar class="col-auto q-px-md q-py-sm">
           <div>Pages</div>
@@ -31,7 +31,7 @@
           <q-item class="q-mb-md rounded-borders">
             <q-item-section>
               <q-item-label class="text-h6">Page {{ j + 1 }}</q-item-label>
-              <q-item-label caption>{{ p?.title ?? '' }}</q-item-label>
+              <q-item-label caption>{{ p?.title || p?.pillar?.name || '' }}</q-item-label>
             </q-item-section>
             <q-item-section side>
               <div class="row">
@@ -134,12 +134,9 @@ const createPage = () => {
 
 const updatePillar = page => {
   loading.value = 'updatePillar'
-  console.log('page?.pillar', page?.pillar)
   api()
-      .put(`/pages/${page.id}`, {pillarId: page?.pillar})
-      .then(() => {
-        $q.notify({type: "positive", message: 'Pillar updated successfully'})
-      })
+      .put(`/pages/${page.id}`, {pillarId: page?.pillar?.id})
+      .then(() => $q.notify({type: "positive", message: 'Pillar updated successfully'}))
       .finally(() => loading.value = '')
 }
 

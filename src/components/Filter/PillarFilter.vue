@@ -1,22 +1,16 @@
 <template>
   <q-select
     v-model="selectedPillar"
-    :options="filteredOptions"
-    :loading="loading"
-    use-input
-    hide-selected
-    fill-input
-    input-debounce="0"
+    :options="pillars"
     :option-value="opt => Number(opt.id)"
-    option-label="name"
-    emit-value
-    map-options
-    display-value="name"
+    :option-label="opt => opt?.name || ''"
+    :loading="loading"
+    :input-debounce="0"
     outlined
     clearable
     hide-dropdown-icon
     label="Pillar"
-    popup-content-style="width: 300px !important;max-width: 300px !important"
+    popup-content-style="width:300px!important;max-width:300px!important"
     @filter="handleFilter"
   >
     <template v-slot:option="scope">
@@ -37,13 +31,13 @@
       </q-item>
     </template>
     <template v-slot:no-option>
-      <div class="q-pa-md text-grey text-center"> -- no data --</div>
+      <div class="q-pa-md text-grey text-center">-- no data --</div>
     </template>
   </q-select>
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 import { api } from 'boot/xhr.js'
 
 const props = defineProps({
@@ -53,7 +47,7 @@ const props = defineProps({
   },
   assessmentId: {
     type: [Number, String, null],
-    default: null
+    required: true
   }
 })
 
@@ -61,35 +55,22 @@ const emit = defineEmits(['update:modelValue'])
 
 const loading = ref(false)
 const pillars = ref([])
-const filteredOptions = ref([])
 
 const selectedPillar = computed({
   get: () => props.modelValue,
   set: v => emit('update:modelValue', v ?? null)
 })
 
-const loadPillars = async () => {
-  if (pillars.value?.length) return
-  loading.value = true
-  await api()
-    .get(`search/pillars/${props.assessmentId ?? ''}`)
-    .then(r => {
-      pillars.value = r.data
-      filteredOptions.value = r.data
-    })
-    .finally(() => loading.value = false)
-}
-
-const handleFilter = (val, update) => {
+const handleFilter = (v, update) => {
   if (!pillars.value?.length) {
-    loadPillars()
-  }
-  update(() => {
-    filteredOptions.value = val === ''
-      ? pillars.value
-      : pillars.value.filter(t => t.name?.toLowerCase().includes(val.toLowerCase()))
-  })
+    loading.value = true
+    api()
+        .get(`search/pillars/${props.assessmentId ?? ''}`)
+        .then(r => {
+          pillars.value = r.data
+          update()
+        })
+        .finally(() => loading.value = false)
+  } else update()
 }
-
-watch(() => props.modelValue, v => v && !pillars.value?.length && loadPillars(), { immediate: true })
 </script>
