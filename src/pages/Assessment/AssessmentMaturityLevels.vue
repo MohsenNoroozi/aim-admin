@@ -20,16 +20,16 @@
     <q-card-section>
       <div class="slider-wrapper q-mx-lg q-py-lg">
         <Slider
-          :model-value="boundaries"
-          :disabled="loading === 'updateMaturityLevels'"
-          @change="v => {boundaries = v;updateMaturityLevels()}"
-          :min="0"
-          :max="100"
-          :step="1"
-          :lazy="false"
-          :tooltips="true"
-          :min-range="minGap"
-          :format="v => '% ' + Math.round(Number(v))"
+            :model-value="boundaries"
+            :disabled="loading === 'updateMaturityLevels'"
+            @change="v => {boundaries = v;updateMaturityLevels()}"
+            :min="0"
+            :max="5"
+            :step="0.01"
+            :lazy="false"
+            :tooltips="true"
+            :min-range="minGap"
+            :format="v => numberFormat(v, 2)"
         />
         <div class="level-labels" aria-hidden="true">
           <div v-for="m in levelMarkers" :key="m.id" class="level-label" :style="{ left: m.left + '%' }">
@@ -41,14 +41,14 @@
 
     <q-card-section>
       <draggable
-        v-model="levels"
-        item-key="id"
-        handle=".drag-handle"
-        :animation="150"
-        ghost-class="drag-ghost"
-        class="column q-gutter-sm"
-        :disabled="loading === 'updateMaturityLevels'"
-        @end="updateMaturityLevels"
+          v-model="levels"
+          item-key="id"
+          handle=".drag-handle"
+          :animation="150"
+          ghost-class="drag-ghost"
+          class="column q-gutter-sm"
+          :disabled="loading === 'updateMaturityLevels'"
+          @end="updateMaturityLevels"
       >
         <template #item="{ element, index }">
           <q-card flat bordered class="q-pa-sm">
@@ -58,40 +58,40 @@
               </div>
               <div class="col">
                 <q-input
-                  v-model="element.name"
-                  :disable="loading === 'updateMaturityLevels'"
-                  :loading="loading === `updateMaturityLevel-name-${index}`"
-                  data-level-name
-                  label="Level name"
-                  dense
-                  filled
-                  :maxlength="40"
-                  :debounce="1500"
-                  @update:model-value="() => updateMaturityLevel('name', index)"
+                    v-model="element.name"
+                    :disable="loading === 'updateMaturityLevels'"
+                    :loading="loading === `updateMaturityLevel-name-${index}`"
+                    data-level-name
+                    label="Level name"
+                    dense
+                    filled
+                    :maxlength="40"
+                    :debounce="1500"
+                    @update:model-value="() => updateMaturityLevel('name', index)"
                 />
               </div>
               <div class="col-auto">
                 <q-input
-                  :model-value="boundaries[index]"
-                  @update:model-value="v => setLevelMin(index, v)"
-                  dense filled type="number" label="Min"
-                  :disable="index === 0 || loading === 'updateMaturityLevels'"
-                  :min="0" :max="100" prefix="%"
-                  :debounce="750"
-                  style="width:128px" />
+                    :model-value="numberFormat(boundaries[index], 2)"
+                    @update:model-value="v => setLevelMin(index, v)"
+                    dense filled type="number" label="Min"
+                    :disable="index === 0 || loading === 'updateMaturityLevels'"
+                    :min="0" :max="5" :step="0.01"
+                    :debounce="750"
+                    style="width:128px" />
               </div>
               <div class="col-auto">
                 <q-input
-                  :model-value="boundaries[index + 1]"
-                  @update:model-value="v => setLevelMax(index, v)"
-                  dense filled type="number" label="Max"
-                  :disable="index === levels.length - 1 || loading === 'updateMaturityLevels'"
-                  :min="0" :max="100" prefix="%"
-                  :debounce="750"
-                  style="width:128px" />
+                    :model-value="numberFormat(boundaries[index + 1], 2)"
+                    @update:model-value="v => setLevelMax(index, v)"
+                    dense filled type="number" label="Max"
+                    :disable="index === levels.length - 1 || loading === 'updateMaturityLevels'"
+                    :min="0" :max="5" :step="0.01"
+                    :debounce="750"
+                    style="width:128px" />
               </div>
               <div class="col-auto">
-                <q-btn flat round dense icon="delete" color="negative" :disable="levels.length <= 1 || loading === 'updateMaturityLevels'" @click="removeLevel(index)"  />
+                <q-btn flat round dense icon="delete" color="negative" :disable="loading === 'updateMaturityLevels'" @click="deleteLevel(index)"  />
               </div>
             </div>
           </q-card>
@@ -105,28 +105,29 @@
 import {computed, nextTick, ref, toRefs, watch} from 'vue'
 import {useQuasar} from "quasar"
 import {api} from "boot/xhr.js"
+import {numberFormat} from "boot/helper.js"
 import draggable from 'vuedraggable'
 import Slider from '@vueform/slider'
-import '@vueform/slider/themes/default.css'
 import CustomDialogComponent from "components/customDialogComponent.vue"
+import '@vueform/slider/themes/default.css'
 
 const props = defineProps({
   assessment: {type: Object, required: true},
 }), {assessment} = toRefs(props)
 
-const minGap = 1
+const minGap = 0.01
 
 const $q = useQuasar()
 const loading = ref('')
 const levels = ref([])
-const boundaries = ref([0, 100])
+const boundaries = ref([0, 5])
 
 const levelMarkers = computed(() => {
   if (!levels.value?.length) return []
   const b = boundaries.value
   return levels.value.map((level, index) => {
-    const min = b[index] ?? 0
-    const max = b[index + 1] ?? 100
+    const min = (b[index] ?? 0) * 20
+    const max = (b[index + 1] ?? 5) * 20
     const center = (min + max) / 2
     return {
       id: level.id,
@@ -142,30 +143,30 @@ const levelMarkers = computed(() => {
  * Normalize boundaries (no overlap / no crossing / endpoints pinned)
  */
 const normalizeBoundaries = next => {
-  const arr = Array.isArray(next) ? [...next] : [0, 100]
-  if (arr.length < 2) return [0, 100]
+  const arr = Array.isArray(next) ? [...next] : [0, 5]
+  if (arr.length < 2) return [0, 5]
 
   // clamp + round
   for (let i = 0; i < arr.length; i++) {
     const n = Number(arr[i])
-    arr[i] = Number.isFinite(n) ? Math.round(n) : 0
-    arr[i] = Math.max(0, Math.min(100, arr[i]))
+    arr[i] = Number.isFinite(n) ? Number(n.toFixed(2)) : 0
+    arr[i] = Math.max(0, Math.min(5, arr[i]))
   }
 
   // pin endpoints
   arr[0] = 0
-  arr[arr.length - 1] = 100
+  arr[arr.length - 1] = 5
 
   // sort inner points
   const inner = arr.slice(1, -1).sort((a, b) => a - b)
-  const out = [0, ...inner, 100]
+  const out = [0, ...inner, 5]
 
   // enforce min gap L->R
   for (let i = 1; i < out.length; i++) {
     const minAllowed = out[i - 1] + minGap
     if (i === out.length - 1) {
-      out[i] = 100
-      out[i - 1] = Math.min(out[i - 1], 100 - minGap)
+      out[i] = 5
+      out[i - 1] = Math.min(out[i - 1], 5 - minGap)
     } else {
       out[i] = Math.max(out[i], minAllowed)
     }
@@ -178,17 +179,17 @@ const normalizeBoundaries = next => {
   }
 
   out[0] = 0
-  out[out.length - 1] = 100
+  out[out.length - 1] = 5
   return out
 }
 
 /**
  * Inputs (Min/Max) editing
  */
-const clampInt = (x) => {
-  const n = Math.round(Number(x))
+const clampInt = x => {
+  const n = Number(x.toFixed(2))
   if (!Number.isFinite(n)) return 0
-  return Math.max(0, Math.min(100, n))
+  return Math.max(0, Math.min(5, n))
 }
 
 const setLevelMin = (levelIndex, raw) => {
@@ -213,65 +214,70 @@ const updateMaturityLevel = (field, index) => {
   const level = levels.value[index]
   loading.value = `updateMaturityLevel-${field}-${index}`
   api()
-    .put(`/maturityLevels/${level.id}`, {[field]: level[field]})
-    .then(r => {
-      level[field] = r.data?.[field]
-      $q.notify({type: "positive", message: 'Maturity-level updated successfully'})
-    })
-    .finally(() => loading.value = '')
+      .put(`/maturityLevels/${level.id}`, {[field]: level[field]})
+      .then(r => {
+        level[field] = r.data?.[field]
+        $q.notify({type: "positive", message: 'Maturity-level updated successfully'})
+      })
+      .finally(() => loading.value = '')
 }
 
-const updateMaturityLevels = (focusIndex) => {
+const updateMaturityLevels = focusIndex => {
+  if (levels.value.length < 2) boundaries.value = [0, 5]
   loading.value = 'updateMaturityLevels'
   api()
-    .put(`assessments/${props.assessment?.id}/maturity-levels`, {
-      levels: levels.value.map((l, i) => ({
-        name: l.name,
-        order: i + 1,
-        minPercent: boundaries.value[i],
-        maxPercent: boundaries.value[i + 1],
-        description: l?.['description'] ?? null,
-        nextSteps: l?.['nextSteps'] ?? null,
-      }))
-    })
-    .then(r => {
-      Object.assign(assessment.value['maturityLevels'], r.data)
-      $q.notify({type: "positive", message: 'Maturity-levels updated successfully'})
-    })
-    .finally(() => loading.value = '')
-    .then(() => {
-      if (focusIndex) {
-        nextTick(() => {
-          const inputs = document.querySelectorAll('[data-level-name]')
-          inputs[focusIndex]?.focus()
-          inputs[focusIndex]?.select()
-        })
-      }
-    })
+      .put(`assessments/${props.assessment?.id}/maturity-levels`, {
+        levels: levels.value.map((l, i) => ({
+          id: l.id ?? null,
+          name: l.name,
+          order: i + 1,
+          minPercent: boundaries.value[i],
+          maxPercent: boundaries.value[i + 1],
+          description: l?.['description'] ?? null,
+          nextSteps: l?.['nextSteps'] ?? null,
+        }))
+      })
+      .then(r => {
+        Object.assign(assessment.value['maturityLevels'], r.data)
+        $q.notify({type: "positive", message: 'Maturity-levels updated successfully'})
+      })
+      .finally(() => loading.value = '')
+      .then(() => {
+        if (focusIndex) {
+          nextTick(() => {
+            const inputs = document.querySelectorAll('[data-level-name]')
+            inputs[focusIndex]?.focus()
+            inputs[focusIndex]?.select()
+          })
+        }
+      })
 }
 
 const addLevel = () => {
-  const newLevel = {name: `Level ${levels.value.length + 1}`}
-
-  // Insert the new level after splitting the largest range
-  const b = boundaries.value
   let bestIdx = 0
-  let bestSize = -1
-  for (let i = 0; i < b.length - 1; i++) {
-    const size = b[i + 1] - b[i]
-    if (size > bestSize) {
-      bestSize = size
-      bestIdx = i
+  if (levels.value.length < 1) {
+    boundaries.value = [0, 5]
+  } else {
+    // Insert the new level after splitting the largest range
+    const b = boundaries.value
+    let bestSize = -1
+    for (let i = 0; i < b.length - 1; i++) {
+      const size = b[i + 1] - b[i]
+      if (size > bestSize) {
+        bestSize = size
+        bestIdx = i
+      }
     }
+
+    const left = b[bestIdx]
+    const right = b[bestIdx + 1]
+    let mid = Number(((left + right) / 2).toFixed(2))
+    mid = Math.max(left + minGap, Math.min(right - minGap, mid))
+
+    boundaries.value = normalizeBoundaries([...b.slice(0, bestIdx + 1), mid, ...b.slice(bestIdx + 1)])
   }
 
-  const left = b[bestIdx]
-  const right = b[bestIdx + 1]
-  let mid = Math.round((left + right) / 2)
-  mid = Math.max(left + minGap, Math.min(right - minGap, mid))
-
-  boundaries.value = normalizeBoundaries([...b.slice(0, bestIdx + 1), mid, ...b.slice(bestIdx + 1)])
-
+  const newLevel = {name: `Level ${levels.value.length + 1}`}
   const nextLevels = [...levels.value]
   nextLevels.splice(bestIdx + 1, 0, newLevel)
   levels.value = nextLevels
@@ -279,10 +285,8 @@ const addLevel = () => {
   updateMaturityLevels(bestIdx + 1)
 }
 
-const removeLevel = i => {
-  if (levels.value.length <= 1) return
+const deleteLevel = i => {
   const level = levels.value[i]
-
   $q.dialog({
     component: CustomDialogComponent,
     componentProps: {
@@ -309,11 +313,11 @@ const removeLevel = i => {
 }
 
 watch(boundaries, v => {
-    const norm = normalizeBoundaries(v)
-    const same = norm.length === v.length && norm.every((n, i) => n === v[i])
-    if (!same) boundaries.value = norm
-  },
-  {deep: true}
+      const norm = normalizeBoundaries(v)
+      const same = norm.length === v.length && norm.every((n, i) => n === v[i])
+      if (!same) boundaries.value = norm
+    },
+    {deep: true}
 )
 
 watch(() => props.assessment?.['maturityLevels'], v => {
@@ -328,42 +332,42 @@ watch(() => props.assessment?.['maturityLevels'], v => {
  * This matters if user adds/removes levels.
  */
 watch(() => levels.value?.length, len => {
-    const desired = len + 1
-    if (boundaries.value.length === desired) return
-    // If boundaries too short, extend by splitting last range repeatedly
-    if (boundaries.value.length < desired) {
-      let b = [...boundaries.value]
-      while (b.length < desired) {
-        // split largest range
-        let bestIdx = 0
-        let bestSize = -1
-        for (let i = 0; i < b.length - 1; i++) {
-          const size = b[i + 1] - b[i]
-          if (size > bestSize) {
-            bestSize = size
-            bestIdx = i
+      const desired = len + 1
+      if (boundaries.value.length === desired) return
+      // If boundaries too short, extend by splitting last range repeatedly
+      if (boundaries.value.length < desired) {
+        let b = [...boundaries.value]
+        while (b.length < desired) {
+          // split largest range
+          let bestIdx = 0
+          let bestSize = -1
+          for (let i = 0; i < b.length - 1; i++) {
+            const size = b[i + 1] - b[i]
+            if (size > bestSize) {
+              bestSize = size
+              bestIdx = i
+            }
           }
+          const left = b[bestIdx]
+          const right = b[bestIdx + 1]
+          let mid = Number(((left + right) / 2).toFixed(2))
+          mid = Math.max(left + minGap, Math.min(right - minGap, mid))
+          b = [...b.slice(0, bestIdx + 1), mid, ...b.slice(bestIdx + 1)]
         }
-        const left = b[bestIdx]
-        const right = b[bestIdx + 1]
-        let mid = Math.round((left + right) / 2)
-        mid = Math.max(left + minGap, Math.min(right - minGap, mid))
-        b = [...b.slice(0, bestIdx + 1), mid, ...b.slice(bestIdx + 1)]
+        boundaries.value = normalizeBoundaries(b)
+        return
       }
-      boundaries.value = normalizeBoundaries(b)
-      return
-    }
 
-    // If boundaries too long, remove inner handles from the end (keep 0/100)
-    if (boundaries.value.length > desired) {
-      const b = [...boundaries.value]
-      while (b.length > desired) {
-        // remove the last inner handle (before 100)
-        b.splice(b.length - 2, 1)
+      // If boundaries too long, remove inner handles from the end (keep 0/5)
+      if (boundaries.value.length > desired) {
+        const b = [...boundaries.value]
+        while (b.length > desired) {
+          // remove the last inner handle (before 5)
+          b.splice(b.length - 2, 1)
+        }
+        boundaries.value = normalizeBoundaries(b)
       }
-      boundaries.value = normalizeBoundaries(b)
     }
-  }
 )
 </script>
 
