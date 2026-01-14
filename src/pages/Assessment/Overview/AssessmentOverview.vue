@@ -1,9 +1,9 @@
 <template>
-  <div class="row">
-    <div class="col-12">
-      <AssessmentOverviewKPIs :assessment-id="assessment.id" />
+  <div class="row reverse q-col-gutter-md">
+    <div class="col-12 col-md-auto">
+      <AssessmentOverviewKPIs :assessment-id="assessment.id" style="width:300px;max-width:100vw" />
     </div>
-    <div class="col-12 col-md-6">
+    <div class="col-12 col-md">
       <AssessmentOverviewPillars :assessment-id="assessment.id" />
     </div>
   </div>
