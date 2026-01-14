@@ -51,11 +51,12 @@
                 <PillarFilter
                     v-model="proxyMaturity.pillar"
                     label="Maturity Pillar"
-                    :assessment-id="1"
+                    :assessment-id="assessmentId"
                     filled flat dense
                     class="q-mb-sm"
                 />
                 <q-banner rounded dense  class="text-caption q-mb-md">
+                  <!-- TODO: update this text -->
                   If the score is less than
                   <q-chip dense color="grey" text-color="white" :label="proxyMaturity.threshold ? numberFormat(proxyMaturity.threshold, 2) : '' " style="min-width:38px" />
                   consider it as
@@ -177,6 +178,7 @@ import PillarFilter from "components/Filter/PillarFilter.vue"
 const props = defineProps({
   modelValue: { type: Object, required: true },
   pageId: {type: [String, Number], required: true},
+  assessmentId: {type: [String, Number], required: true},
 })
 const emit = defineEmits(['update:modelValue', 'delete', 'duplicate'])
 
