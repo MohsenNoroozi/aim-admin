@@ -47,6 +47,7 @@
                     :min="0"
                     :max="5"
                     :step="0.01"
+                    autofocus
                 />
                 <PillarFilter
                     v-model="proxyMaturity.pillar"
@@ -102,13 +103,21 @@
                 <q-space />
                 <q-btn class="q-ml-sm" color="primary" dense flat icon="add" round @click="addOptionDialog = true" />
                 <q-dialog v-model="addOptionDialog">
-                  <q-card style="min-width: 350px">
+                  <q-card style="min-width:350px">
                     <q-card-section>
                       <div class="text-h6">Add Response Option</div>
                     </q-card-section>
                     <q-form @submit="createResponseOption">
                       <q-card-section class="q-pt-none">
-                        <q-input v-model="newOption.label" label="Option Label"  autofocus filled />
+                        <q-input ref="newOptionLabelField" v-model="newOption.label" label="Option Label" filled bottom-slots autofocus />
+                        <q-select
+                            v-model="newOption.score"
+                            name="score"
+                            label="Score"
+                            options-cover
+                            filled
+                            :options="Array.from({ length: 5 }, (_, i) => i)"
+                        />
                       </q-card-section>
 
                       <q-card-actions align="right" class="text-primary">
@@ -133,20 +142,22 @@
                     @update:model-value="updateResponseOption(opt)"
                   >
                     <template #append>
-                      <label for="score" class="text-caption q-mr-sm">Score: </label>
                       <q-select
                         v-model="opt.score"
                         name="score"
-                        for="score"
                         dense
                         borderless
                         options-cover
                         hide-dropdown-icon
-                        style="width:36px"
+                        style="width:64px"
                         options-dense
-                        :options="Array.from({ length: 21 }, (_, i) => i - 10)"
+                        :options="Array.from({ length: 5 }, (_, i) => i)"
                         @update:model-value="updateResponseOption(opt)"
-                      />
+                      >
+                        <template v-slot:prepend>
+                          <label class="text-caption">Score:</label>
+                        </template>
+                      </q-select>
                     </template>
                     <template v-slot:loading>
                       <div class="q-px-md">
@@ -189,6 +200,7 @@ const proxyMaturity = reactive({ threshold: '', pillar: {id: null, name: ''} })
 const showCheck = ref(false)
 const addOptionDialog = ref(false)
 const newOption = reactive({label: '', score: 0})
+const newOptionLabelField = ref(null)
 
 const updateQuestion = () => {
   if (!local.text) return
@@ -206,6 +218,7 @@ const updateQuestion = () => {
       triggerCheckIcon()
     })
 }
+
 const debouncedUpdateQuestion = debounce(updateQuestion, 1500)
 
 const updateQuestionMaturity = () => {
@@ -256,11 +269,18 @@ const duplicateQuestion = () => {
 const createResponseOption = () => {
   loading.value = 'createResponseOption'
   api()
-    .post(`/questions/${local.id}/response-options`, { label: newOption.label })
+    .post(`/questions/${local.id}/response-options`, { label: newOption.label, score: newOption.score })
     .then(r => {
       local.responseOptions.push(r.data)
-      addOptionDialog.value = false
+      const score = Number(r.data?.score)
+      newOption.score = (score < 4) ? (score + 1) : 0
       newOption.label = ''
+      if (local?.responseOptions.length > 4) {
+        addOptionDialog.value = false
+      } else {
+        newOptionLabelField.value?.focus()
+        newOptionLabelField.value?.select()
+      }
     })
     .finally(() => loading.value = '')
 }
