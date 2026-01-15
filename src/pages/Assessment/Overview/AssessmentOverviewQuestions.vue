@@ -1,7 +1,7 @@
 <template>
   <q-card>
     <q-card-section>
-      <div class="text-subtitle1 text-bold">Question Scores</div>
+      <div class="text-subtitle1 text-bold">Question Performance</div>
     </q-card-section>
     <q-separator spaced/>
     <div class="q-px-md q-px-sm-lg q-px-md-xl">

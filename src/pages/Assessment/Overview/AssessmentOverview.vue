@@ -1,10 +1,16 @@
 <template>
   <div class="row reverse q-col-gutter-md">
     <div class="col-12 col-md-auto">
-      <AssessmentOverviewKPIs style="width:300px;max-width:100vw" />
+      <AssessmentOverviewKPIs
+          :participantsCount="data.participantsCount"
+          :avgSatisfaction="data.avgSatisfaction"
+          :overallScore="data.overallScore"
+          :loading="loading"
+          style="width:300px;max-width:100vw"
+      />
     </div>
     <div class="col-12 col-md">
-      <AssessmentOverviewPillars />
+      <AssessmentOverviewPillars :pillars="data.pillars" :loading="loading" />
     </div>
   </div>
   <div class="row reverse q-col-gutter-md">
@@ -15,15 +21,27 @@
 </template>
 
 <script setup lang="ts">
+import {onMounted, ref} from "vue"
+import {useRoute} from "vue-router"
+import {api} from 'boot/xhr'
 import AssessmentOverviewKPIs from "pages/Assessment/Overview/AssessmentOverviewKPIs.vue"
 import AssessmentOverviewPillars from "pages/Assessment/Overview/AssessmentOverviewPillars.vue"
 import AssessmentOverviewQuestions from "pages/Assessment/Overview/AssessmentOverviewQuestions.vue"
 
-defineProps({
-  assessment: { type: Object, required: true },
+const route = useRoute()
+const loading = ref(false)
+const data = ref({
+  participantsCount: 0,
+  avgSatisfaction: 0,
+  overallScore: 0,
+  pillars: [],
+})
+
+onMounted(() => {
+  loading.value = true
+  api()
+      .get(`/assessments/${route.params?.id}/overview-data`)
+      .then(r => data.value = r.data)
+      .finally(() => loading.value = false)
 })
 </script>
-
-<style scoped lang="scss">
-
-</style>
