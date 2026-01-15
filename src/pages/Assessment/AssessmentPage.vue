@@ -75,10 +75,10 @@
 </template>
 
 <script setup>
-import {computed, onMounted, ref} from "vue"
+import {computed, onMounted, provide, ref} from "vue"
 import {useRoute} from "vue-router"
 import {api} from "boot/xhr.js"
-import {openFormattedURL} from "boot/helper.js";
+import {openFormattedURL} from "boot/helper.js"
 
 const route = useRoute()
 const loading = ref('')
@@ -111,6 +111,16 @@ const assessmentUrl = computed(() => {
   const base = import.meta.env.VITE_APP_USER_URL
   const path = `/assessment/${assessment.value?.['uuid']}/introduction`
   return new URL(path, base).toString()
+})
+
+provide('getMaturityLevel', score => {
+  let res = {};
+  (assessment.value?.['maturityLevels'] ?? []).forEach((item) => {
+    if ((score >= item.minPercent) && (score < item.maxPercent)) {
+      res = item
+    }
+  })
+  return res
 })
 
 onMounted(() => {

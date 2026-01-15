@@ -28,6 +28,10 @@ import AssessmentOverviewKPIs from "pages/Assessment/Overview/AssessmentOverview
 import AssessmentOverviewPillars from "pages/Assessment/Overview/AssessmentOverviewPillars.vue"
 import AssessmentOverviewQuestions from "pages/Assessment/Overview/AssessmentOverviewQuestions.vue"
 
+defineProps({
+  assessment: {type: Object, default: () => ({pillars: []})},
+})
+
 const route = useRoute()
 const loading = ref(false)
 const data = ref({

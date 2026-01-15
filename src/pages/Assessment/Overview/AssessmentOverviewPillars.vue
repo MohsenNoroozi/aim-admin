@@ -20,8 +20,8 @@
               <q-item-section>
                 <q-item-label lines="1">{{ pillar.name }}</q-item-label>
               </q-item-section>
-              <q-item-section side>
-                <q-chip :label="pillar?.['maturityPillar']?.['name'] ?? 'Strategy'" color="positive" text-color="white" size="md" dense />
+              <q-item-section v-if="getMaturityLevel(pillar?.['avgScore'] ?? 0)" side>
+                <q-chip :label="getMaturityLevel(pillar?.['avgScore'] ?? 0)?.name" color="positive" text-color="white" size="md" dense />
                 <q-tooltip :delay="500" anchor="top left">Maturity Level</q-tooltip>
               </q-item-section>
               <q-item-section side>
@@ -49,13 +49,15 @@
 </template>
 
 <script setup>
-import {ref, computed, watch} from 'vue'
+import {ref, computed, watch, inject} from 'vue'
 import {numberFormat} from "boot/helper.js"
 
 const props = defineProps({
   pillars: {type: Array, required: true},
   loading: {type: Boolean, default: false}
 })
+
+const getMaturityLevel = inject('getMaturityLevel')
 
 const chartKey = ref(0)
 

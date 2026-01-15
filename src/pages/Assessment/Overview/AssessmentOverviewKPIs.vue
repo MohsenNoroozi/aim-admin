@@ -11,12 +11,10 @@
             <div v-else class="text-h4 text-bold">
               <span>{{ numberFormat(overallScore ?? 0, 2) }}</span>
             </div>
-            <div v-if="!loading" class="text-caption text-grey-7 q-mt-xs">
-              <span v-if="data?.maturityLevel">
-                Maturity: <b>{{ data?.maturityLevel?.name }}</b>
-                ({{ data?.maturityLevel?.minPercent }}–{{ data?.maturityLevel?.maxPercent }})
-              </span>
-            </div>
+            <q-chip v-if="overallMaturityLevel" color="positive" text-color="white" dense size="16px">
+              <div class="ellipsis">{{ overallMaturityLevel?.name }}</div>
+              <q-tooltip :delay="500">Maturity Level</q-tooltip>
+            </q-chip>
           </div>
           <div class="col-auto">
             <q-icon name="trending_up" size="56px" color="primary" />
@@ -67,11 +65,16 @@
 
 <script setup>
 import {numberFormat} from "boot/helper.js"
+import {computed, inject} from "vue";
 
-defineProps({
+const props = defineProps({
   participantsCount: {type: [String, Number], required: true},
   avgSatisfaction: {type: [String, Number], required: true},
   overallScore: {type: [String, Number], required: true},
   loading: {type: Boolean, default: false}
 })
+
+const getMaturityLevel = inject('getMaturityLevel')
+
+const overallMaturityLevel = computed(() => getMaturityLevel(props.overallScore ?? 0))
 </script>
