@@ -30,13 +30,13 @@
               <div class="relative-position">
                 <div class="q-field__label absolute" style="font-size:14px;transform:translateY(-30%) scale(0.75);top:10px">Maturity</div>
                 <div style="padding: 14px 0 2px;font-size:14px;min-width:48px">
-                  <template v-if="local?.maturityThreshold && local.maturityPillar?.name">
-                    {{ numberFormat(local.maturityThreshold, 2) }}<span class="text-grey q-px-sm">|</span>{{ local.maturityPillar?.name }}
+                  <template v-if="local?.maturityThreshold && local.maturityLevel?.name">
+                    {{ numberFormat(local.maturityThreshold, 2) }}<span class="text-grey q-px-sm">|</span>{{ local.maturityLevel?.name }}
                   </template>
                   <div v-else class="text-grey">Not Set</div>
                 </div>
               </div>
-              <q-popup-edit :model-value="local.maturityThreshold" fit cover transition-hide="scale" transition-show="scale" style="width:300px;max-width:90vw" @show="proxyMaturity.threshold = local.maturityThreshold; proxyMaturity.pillar = local.maturityPillar">
+              <q-popup-edit :model-value="local.maturityThreshold" fit cover transition-hide="scale" transition-show="scale" style="width:300px;max-width:90vw" @show="proxyMaturity.threshold = local.maturityThreshold; proxyMaturity.level = local.maturityLevel">
                 <q-input
                     v-model="proxyMaturity.threshold"
                     label="Maturity Threshold"
@@ -50,7 +50,7 @@
                     autofocus
                 />
                 <PillarFilter
-                    v-model="proxyMaturity.pillar"
+                    v-model="proxyMaturity.level"
                     label="Maturity Pillar"
                     :assessment-id="assessmentId"
                     filled flat dense
@@ -61,7 +61,7 @@
                   If the score is less than
                   <q-chip dense color="grey" text-color="white" :label="proxyMaturity.threshold ? numberFormat(proxyMaturity.threshold, 2) : '' " style="min-width:38px" />
                   consider it as
-                  <q-chip dense color="grey" text-color="white" :label="proxyMaturity.pillar?.name ?? ''" class="ellipsis" style="min-width:76px;max-width:120px" />
+                  <q-chip dense color="grey" text-color="white" :label="proxyMaturity.level?.name ?? ''" class="ellipsis" style="min-width:76px;max-width:120px" />
                 </q-banner>
                 <div class="text-right">
                   <q-btn label="Cancel" rounded dense flat padding="2px 12px" v-close-popup />
@@ -195,7 +195,7 @@ const emit = defineEmits(['update:modelValue', 'delete', 'duplicate'])
 
 const $q = useQuasar()
 const loading = ref('')
-const local = reactive({ id: '', text: '', position: 0, weight: 1, maturityThreshold: null, maturityPillar: null, responseOptions: [] })
+const local = reactive({ id: '', text: '', position: 0, weight: 1, maturityThreshold: null, maturityLevel: null, responseOptions: [] })
 const proxyMaturity = reactive({ threshold: '', pillar: {id: null, name: ''} })
 const showCheck = ref(false)
 const addOptionDialog = ref(false)
@@ -210,7 +210,7 @@ const updateQuestion = () => {
       text: local.text,
       weight: local.weight,
       maturityThreshold: local?.maturityThreshold ?? null,
-      maturityPillarId: local?.maturityPillar?.id ?? null,
+      maturityLevelId: local?.maturityLevel?.id ?? null,
     })
     .then(r => emit('update:modelValue', r.data))
     .finally(() => {
@@ -223,7 +223,7 @@ const debouncedUpdateQuestion = debounce(updateQuestion, 1500)
 
 const updateQuestionMaturity = () => {
   local.maturityThreshold = proxyMaturity.threshold
-  local.maturityPillar = proxyMaturity.pillar
+  local.maturityLevel = proxyMaturity.level
   updateQuestion()
 }
 
