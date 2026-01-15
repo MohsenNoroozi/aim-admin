@@ -80,13 +80,6 @@ import {ref, onMounted} from 'vue'
 import {useRoute} from "vue-router"
 import { api } from 'boot/xhr.js'
 
-defineProps({
-  assessmentId: {
-    type: [Number, String, null],
-    required: true,
-  },
-})
-
 const route = useRoute()
 const data = ref({
   participantsCount: 0,

@@ -2,7 +2,7 @@
   <q-card bordered flat class="q-mb-md">
     <q-card-section class="row items-center no-wrap q-gutter-sm">
       <div class="col">
-        <div class="text-subtitle1 text-weight-bold">Pillar Performance</div>
+        <div class="text-subtitle1 text-bold">Pillar Performance</div>
         <div class="text-caption text-grey-7">
           Average score (%) and maturity level per pillar
         </div>

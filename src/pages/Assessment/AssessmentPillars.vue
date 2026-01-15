@@ -21,7 +21,7 @@
           <div class="col-12 col-sm-6 col-md-4">
             <q-card bordered class="pillar-card" @click="openEditModal(element)">
               <q-card-section class="row items-center no-wrap">
-                <div class="col text-weight-medium ellipsis">{{ element.name }}</div>
+                <div class="col text-medium ellipsis">{{ element.name }}</div>
                 <q-btn flat round dense icon="drag_indicator" class="drag-handle cursor-move"/>
               </q-card-section>
               <q-separator/>
