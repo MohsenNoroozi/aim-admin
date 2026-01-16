@@ -72,7 +72,7 @@ const chartSeries = computed(() => [{
 
 const radarOptions = computed(() => ({
   chart: {
-    toolbar: {show: true},
+    toolbar: {show: false},
     animations: {
       enabled: true,
       speed: 900,

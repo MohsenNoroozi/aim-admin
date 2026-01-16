@@ -55,7 +55,7 @@
             </div>
           </div>
           <div class="col-auto">
-            <q-icon name="sentiment_satisfied" size="56px" color="primary" />
+            <SatisfactionComponent :satisfaction="avgSatisfaction" />
           </div>
         </q-card-section>
       </q-card>
@@ -66,6 +66,7 @@
 <script setup>
 import {numberFormat} from "boot/helper.js"
 import {computed, inject} from "vue";
+import SatisfactionComponent from "components/SatisfactionComponent.vue";
 
 const props = defineProps({
   participantsCount: {type: [String, Number], required: true},
