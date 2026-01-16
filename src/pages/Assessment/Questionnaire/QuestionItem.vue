@@ -49,16 +49,16 @@
                     :step="0.01"
                     autofocus
                 />
-                <PillarFilter
+                <MaturityLevelFilter
                     v-model="proxyMaturity.level"
-                    label="Maturity Pillar"
+                    label="Maturity Level"
                     :assessment-id="assessmentId"
                     filled flat dense
                     class="q-mb-sm"
                 />
                 <q-banner rounded dense  class="text-caption q-mb-md">
                   <!-- TODO: update this text -->
-                  If the score is less than
+                  If the score is greater than
                   <q-chip dense color="grey" text-color="white" :label="proxyMaturity.threshold ? numberFormat(proxyMaturity.threshold, 2) : '' " style="min-width:38px" />
                   consider it as
                   <q-chip dense color="grey" text-color="white" :label="proxyMaturity.level?.name ?? ''" class="ellipsis" style="min-width:76px;max-width:120px" />
@@ -179,12 +179,12 @@
 </template>
 
 <script setup>
-import {reactive, watch, ref} from 'vue'
+import {ref, reactive, watch} from 'vue'
 import {useQuasar, debounce} from "quasar"
 import {api} from '/src/boot/xhr.js'
 import {numberFormat} from "boot/helper.js"
+import MaturityLevelFilter from "components/Filter/MaturityLevelFilter.vue"
 import CustomDialogComponent from "components/customDialogComponent.vue"
-import PillarFilter from "components/Filter/PillarFilter.vue"
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -210,7 +210,7 @@ const updateQuestion = () => {
       text: local.text,
       weight: local.weight,
       maturityThreshold: local?.maturityThreshold ?? null,
-      maturityLevelId: local?.maturityLevel?.id ?? null,
+      maturityLevelId: local?.maturityLevel?.['id'] ?? null,
     })
     .then(r => emit('update:modelValue', r.data))
     .finally(() => {

@@ -11,8 +11,8 @@
             <div v-else class="text-h4 text-bold">
               <span>{{ numberFormat(overallScore ?? 0, 2) }}</span>
             </div>
-            <q-chip v-if="overallMaturityLevel" color="positive" text-color="white" dense size="16px">
-              <div class="ellipsis">{{ overallMaturityLevel?.name }}</div>
+            <q-chip v-if="overallMaturityLevel?.name" color="positive" text-color="white" dense size="16px">
+              <div class="ellipsis">{{ overallMaturityLevel.name }}</div>
               <q-tooltip :delay="500">Maturity Level</q-tooltip>
             </q-chip>
           </div>

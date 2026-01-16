@@ -2,7 +2,7 @@
   <q-card bordered flat class="q-mb-md">
     <q-card-section class="row items-center no-wrap q-gutter-sm">
       <div class="col">
-        <div class="text-subtitle1 text-bold">Pillar Performance</div>
+        <div class="text-subtitle1 text-bold">Pillars Performance</div>
         <div class="text-caption text-grey-7">
           Average score and maturity level per pillar
         </div>
@@ -20,7 +20,7 @@
               <q-item-section>
                 <q-item-label lines="1">{{ pillar.name }}</q-item-label>
               </q-item-section>
-              <q-item-section v-if="getMaturityLevel(pillar?.['avgScore'] ?? 0)" side>
+              <q-item-section v-if="getMaturityLevel(pillar?.['avgScore'] ?? 0)?.name" side>
                 <q-chip :label="getMaturityLevel(pillar?.['avgScore'] ?? 0)?.name" color="positive" text-color="white" size="md" dense />
                 <q-tooltip :delay="500" anchor="top left">Maturity Level</q-tooltip>
               </q-item-section>
@@ -72,7 +72,7 @@ const chartSeries = computed(() => [{
 
 const radarOptions = computed(() => ({
   chart: {
-    toolbar: {show: false},
+    toolbar: {show: true},
     animations: {
       enabled: true,
       speed: 900,

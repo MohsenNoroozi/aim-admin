@@ -114,11 +114,10 @@ const assessmentUrl = computed(() => {
 })
 
 provide('getMaturityLevel', score => {
-  let res = {};
-  (assessment.value?.['maturityLevels'] ?? []).forEach((item) => {
-    if ((score >= item.minPercent) && (score < item.maxPercent)) {
-      res = item
-    }
+  let res = {}
+  const v = Math.round(score * 100) / 100
+  ;(assessment.value?.['maturityLevels'] ?? []).forEach(item => {
+    if ((v >= item.minPercent) && (v <= item.maxPercent)) res = item
   })
   return res
 })

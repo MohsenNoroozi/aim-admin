@@ -1,13 +1,13 @@
 <template>
   <q-card>
     <q-card-section>
-      <div class="text-subtitle1 text-bold">Question Performance</div>
+      <div class="text-subtitle1 text-bold">Questions Performance</div>
     </q-card-section>
     <q-separator spaced/>
     <div class="q-px-md q-px-sm-lg q-px-md-xl">
       <q-tabs v-model="activePage" outside-arrows mobile-arrows active-color="primary" indicator-color="primary" no-caps stretch align="left" active-class="text-primary">
         <q-tab v-for="page in pillarPages" :key="page.id" :name="page.id" class="text-bold">
-          {{ page.title }}
+          {{ page.title ?? page?.pillar?.name ?? '' }}
         </q-tab>
       </q-tabs>
     </div>
@@ -24,7 +24,7 @@
             </q-item-section>
             <q-item-section v-if="question?.['maturityLevel']?.['name'] && (question?.['avgScore'] > question?.['maturityThreshold'])" side>
               <q-chip :label="question['maturityLevel']['name']" color="positive" text-color="white" />
-              <q-tooltip :delay="500" anchor="top left">Maturity Pillar</q-tooltip>
+              <q-tooltip :delay="500" anchor="top left">Maturity Level</q-tooltip>
             </q-item-section>
             <q-item-section v-if="Number(question?.['weight'] ?? 1) !== 1" side>
               <q-chip :label="'x' + question['weight']" color="teal" text-color="white" dense />
