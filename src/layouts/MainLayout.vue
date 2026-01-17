@@ -160,6 +160,7 @@ const links = [
   {text: 'Dashboard', icon: 'dashboard', to: {name: 'Home'}},
   {text: 'Organisations', icon: 'business', to: {name: 'Organisations'}},
   {text: 'Assessments', icon: 'assessment', to: {name: 'Assessments'}},
+  {text: 'Participants', icon: 'groups', to: {name: 'Participants'}},
 ]
 
 const shouldExpand = link => link.category && link.category === expandedCategory.value

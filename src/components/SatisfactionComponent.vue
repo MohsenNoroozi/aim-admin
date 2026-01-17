@@ -1,6 +1,6 @@
 <template>
   <q-icon :name="localObj.icon" size="56px" :color="localObj.color">
-    <q-tooltip :delay="500" anchor="center middle">{{ localObj.text }}</q-tooltip>
+    <q-tooltip :delay="500" anchor="top middle" self="top left">{{ localObj.text }}</q-tooltip>
   </q-icon>
 </template>
 

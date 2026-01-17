@@ -111,7 +111,7 @@ const routes = [
             path: ':id',
             props: true,
             name: 'Assessment',
-            redirect: {name: 'Assessment Questionnaire'},
+            redirect: {name: 'Assessment Overview'},
             component: () => import('pages/Assessment/AssessmentPage.vue'),
             children: [
               {
@@ -137,6 +137,36 @@ const routes = [
                 name: 'Assessment Overview',
                 component: () => import('pages/Assessment/Overview/AssessmentOverview.vue'),
                 meta: {menuItem: 'Assessment List',}
+              },
+            ],
+          }
+        ]
+      },
+
+      /* Submission */
+      {
+        path: '/participants',
+        name: 'Participants',
+        redirect: {name: 'Participant List'},
+        children: [
+          {
+            path: '',
+            name: 'Participant List',
+            component: () => import('pages/Participant/ParticipantList.vue'),
+            meta: {menuItem: 'Participant List'}
+          },
+          {
+            path: ':id',
+            props: true,
+            name: 'Participant',
+            redirect: {name: 'Participant Details'},
+            component: () => import('pages/Participant/ParticipantPage.vue'),
+            children: [
+              {
+                path: 'details',
+                name: 'Participant Details',
+                component: () => import('pages/Participant/ParticipantDetails.vue'),
+                meta: {menuItem: 'Participant List',}
               },
             ],
           }
