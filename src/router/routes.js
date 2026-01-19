@@ -69,7 +69,7 @@ const routes = [
             path: ':id',
             props: true,
             name: 'Organisation',
-            redirect: {name: 'Organisation Details'},
+            redirect: {name: 'Organisation Assessments'},
             component: () => import('pages/Organisation/OrganisationPage.vue'),
             children: [
               {
@@ -104,7 +104,7 @@ const routes = [
           {
             path: '',
             name: 'Assessment List',
-            component: () => import('pages/Assessment/AssessmentList.vue'),
+            component: () => import('pages/Assessment/AssessmentList/AssessmentList.vue'),
             meta: {menuItem: 'Assessment List'}
           },
           {
