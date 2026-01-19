@@ -3,7 +3,7 @@
     <h6 class="page-title">{{ route.name }}</h6>
     <q-breadcrumbs active-color="grey" class="text-grey q-mb-md">
       <q-breadcrumbs-el :to="{name: 'Home'}" exact label="Home"/>
-      <q-breadcrumbs-el :to="{name: 'Assessment List'}" exact label="Assessment list"/>
+      <q-breadcrumbs-el :to="{name: 'Assessment List'}" exact label="Assessment List"/>
       <q-breadcrumbs-el disable :label="assessment?.title ?? route.params.id"/>
     </q-breadcrumbs>
 
@@ -19,7 +19,7 @@
 
         <div class="row reverse q-px-md q-pt-sm">
           <div class="col-12 col-md-auto text-right">
-            <q-btn color="primary" class="q-my-md" @click="openFormattedURL(assessmentUrl)" no-caps :href="assessmentUrl">
+            <q-btn color="primary" class="q-my-md" @click.prevent="openFormattedURL(assessmentUrl)" no-caps :href="assessmentUrl">
               <div>View as Participant <q-icon name="open_in_new" right size="xs" /></div>
             </q-btn>
           </div>
@@ -38,7 +38,7 @@
                       <q-icon color="grey" name="image_not_supported" size="xl"/>
                     </template>
                   </q-img>
-                  <div class="text-yellow">{{ assessment?.['organisation']?.['name'].charAt(0) ?? '' }}</div>
+                  <div>{{ assessment?.['organisation']?.['name'].charAt(0) ?? '' }}</div>
                 </q-avatar>
               </q-item-section>
               <q-item-section>

@@ -159,13 +159,13 @@ const routes = [
             path: ':id',
             props: true,
             name: 'Participant',
-            redirect: {name: 'Participant Details'},
+            redirect: {name: 'Participant Feedback'},
             component: () => import('pages/Participant/ParticipantPage.vue'),
             children: [
               {
-                path: 'details',
-                name: 'Participant Details',
-                component: () => import('pages/Participant/ParticipantDetails.vue'),
+                path: 'feedback',
+                name: 'Participant Feedback',
+                component: () => import('pages/Participant/ParticipantFeedback.vue'),
                 meta: {menuItem: 'Participant List',}
               },
             ],

@@ -34,7 +34,7 @@ const dateRule = [v => !v || BritishDateRule.validate(v)]
 
 const emitUpdate = () => {
   if (!localDate.value) return emit('update:modelValue', null)
-  const formatted = localDate.value && date.formatDate(date.extractDate(localDate.value, 'DD/MM/YYYY'), 'YYYY-MM-DD')
+  const formatted = date.formatDate(date.extractDate(localDate.value, 'DD/MM/YYYY'), 'YYYY-MM-DD')
   if (formatted !== props.modelValue || BritishDateRule.validate(formatted)) {
     emit('update:modelValue', formatted)
   }

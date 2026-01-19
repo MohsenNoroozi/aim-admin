@@ -35,7 +35,7 @@
             <template v-slot:body="props">
               <q-tr>
                 <q-td>
-                  <q-item dense :to="{name: 'Organisation', params: {id: props.row?.assessment?.organisation?.id}}" target="_blank">
+                  <q-item dense :to="{name: 'Participant', params: {id: props.row.id}}" target="_blank">
                     <q-item-section thumbnail>
                       <q-avatar color="teal-1" round>
                         <q-img v-if="props.row?.['assessment']?.['organisation']?.['logo']" :ratio="1"
