@@ -22,7 +22,7 @@
             <q-item-section>
               <q-item-label lines="1">{{ question.text }}</q-item-label>
             </q-item-section>
-            <q-item-section v-if="question?.['maturityLevel']?.['name'] && (question?.['avgScore'] > question?.['maturityThreshold'])" side>
+            <q-item-section v-if="question?.['maturityLevel']?.['name'] && (question?.['avgScore'] < question?.['maturityThreshold'])" side>
               <q-chip :label="question['maturityLevel']['name']" color="positive" text-color="white" />
               <q-tooltip :delay="500" anchor="top left">Maturity Level</q-tooltip>
             </q-item-section>

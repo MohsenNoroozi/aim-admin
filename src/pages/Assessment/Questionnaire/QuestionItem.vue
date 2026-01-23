@@ -57,10 +57,9 @@
                     class="q-mb-sm"
                 />
                 <q-banner rounded dense  class="text-caption q-mb-md">
-                  <!-- TODO: update this text -->
-                  If the score is greater than
+                  If the score is below
                   <q-chip dense color="grey" text-color="white" :label="proxyMaturity.threshold ? numberFormat(proxyMaturity.threshold, 2) : '' " style="min-width:38px" />
-                  consider it as
+                  hold back at
                   <q-chip dense color="grey" text-color="white" :label="proxyMaturity.level?.name ?? ''" class="ellipsis" style="min-width:76px;max-width:120px" />
                 </q-banner>
                 <div class="text-right">

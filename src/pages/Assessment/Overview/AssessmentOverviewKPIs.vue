@@ -72,10 +72,11 @@ const props = defineProps({
   participantsCount: {type: [String, Number], required: true},
   avgSatisfaction: {type: [String, Number], required: true},
   overallScore: {type: [String, Number], required: true},
+  assessmentLevel: {type: Object, default: null},
   loading: {type: Boolean, default: false}
 })
 
 const getMaturityLevel = inject('getMaturityLevel')
 
-const overallMaturityLevel = computed(() => getMaturityLevel(props.overallScore ?? 0))
+const overallMaturityLevel = computed(() => props.assessmentLevel || getMaturityLevel(props.overallScore ?? 0))
 </script>

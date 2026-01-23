@@ -5,6 +5,7 @@
           :participantsCount="data.participantsCount"
           :avgSatisfaction="data.avgSatisfaction"
           :overallScore="data.overallScore"
+          :assessmentLevel="data.assessmentLevel"
           :loading="loading"
           style="width:300px;max-width:100vw"
       />
@@ -39,6 +40,7 @@ const data = ref({
   avgSatisfaction: 0,
   overallScore: 0,
   pillars: [],
+  assessmentLevel: null,
 })
 
 onMounted(() => {
