@@ -86,14 +86,14 @@
         <q-list padding>
           <q-item class="q-mb-md" style="min-height:64px">
             <q-item-section avatar>
-              <q-img src="/images/icon.svg" width="32px">
+              <q-img src="/images/default_logo.png" width="32px">
                 <template v-slot:loading>
                     <q-spinner-ios size="24px" />
                 </template>
               </q-img>
             </q-item-section>
             <q-item-section>
-              <q-item-label class="text-h6 text-bold text-white">{{ appName }}</q-item-label>
+              <q-item-label class="text-h6 text-bold text-white"></q-item-label>
             </q-item-section>
           </q-item>
           <template v-for="(link, i) in links" :key="i">

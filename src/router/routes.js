@@ -25,7 +25,7 @@ const authCheck = async (to, from, next) => {
 const guestCheck = (to, from, next) => {
   LocalStorage.removeItem('assess-lite:user:redirect')
   if (!LocalStorage.hasItem('assess-lite:user:auth')) return next()
-  else return next({name: 'Home'})
+  else return next({name: 'Root'})
 }
 
 const routes = [
@@ -43,9 +43,10 @@ const routes = [
   },
   {
     path: '/',
+    name: 'Root',
     component: () => import('layouts/MainLayout.vue'),
     beforeEnter: authCheck,
-    redirect: {name: 'Home'},
+    redirect: {name: 'Assessments'},
     children: [
       {
         path: '/home',

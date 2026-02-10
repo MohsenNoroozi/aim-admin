@@ -4,7 +4,7 @@
       <div class="row justify-center items-center fullscreen bg-gradient overflow-auto">
         <div class="col-10 col-sm-9 col-md-6 col-lg-4 col-xl-3 q-mx-auto q-mb-lg" style="min-width:350px">
           <div class="text-center q-mb-xl">
-            <q-img src="/images/logo.png" width="300px">
+            <q-img src="/images/default_logo.png" height="64px" fit="contain">
               <template v-slot:loading>
                 <div class="text-accent">
                   <q-spinner-ios color="dark" size="64px"/>
