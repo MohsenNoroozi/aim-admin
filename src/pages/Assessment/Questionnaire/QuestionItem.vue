@@ -24,67 +24,60 @@
 
       <div>
         <q-toolbar>
+          <q-toggle
+              v-model="local.isScore"
+              label="Included in score"
+              checked-icon="check"
+              unchecked-icon="clear"
+              @update:model-value="updateQuestion"
+          />
           <q-space/>
           <q-btn-group flat push class="q-px-md">
-            <q-chip class="q-ma-none q-pa-none q-px-md" size="lg" clickable style="background-color: rgba(0, 0, 0, 0.05) !important;">
-              <div class="relative-position">
-                <div class="q-field__label absolute" style="font-size:14px;transform:translateY(-30%) scale(0.75);top:10px">Maturity</div>
-                <div style="padding: 14px 0 2px;font-size:14px;min-width:48px">
-                  <template v-if="local?.maturityThreshold && local.maturityLevel?.name">
-                    {{ numberFormat(local.maturityThreshold, 2) }}<span class="text-grey q-px-sm">|</span>{{ local.maturityLevel?.name }}
-                  </template>
-                  <div v-else class="text-grey">Not Set</div>
+            <template v-if="local.isScore">
+              <q-chip class="q-ma-none q-pa-none q-px-md" size="lg" clickable style="background-color: rgba(0, 0, 0, 0.05) !important;">
+                <div class="relative-position">
+                  <div class="q-field__label absolute" style="font-size:14px;transform:translateY(-30%) scale(0.75);top:10px">Maturity</div>
+                  <div style="padding: 14px 0 2px;font-size:14px;min-width:48px">
+                    <template v-if="local?.maturityThreshold && local.maturityLevel?.name">
+                      {{ numberFormat(local.maturityThreshold, 2) }}<span class="text-grey q-px-sm">|</span>{{ local.maturityLevel?.name }}
+                    </template>
+                    <div v-else class="text-grey">Not Set</div>
+                  </div>
                 </div>
-              </div>
-              <q-popup-edit :model-value="local.maturityThreshold" fit cover transition-hide="scale" transition-show="scale" style="width:300px;max-width:90vw" @show="proxyMaturity.threshold = local.maturityThreshold; proxyMaturity.level = local.maturityLevel">
-                <q-input
-                    v-model="proxyMaturity.threshold"
-                    label="Maturity Threshold"
-                    filled flat dense
-                    class="q-mb-sm"
-                    clearable
-                    type="number"
-                    :min="0"
-                    :max="5"
-                    :step="0.01"
-                    autofocus
-                />
-                <MaturityLevelFilter
-                    v-model="proxyMaturity.level"
-                    label="Maturity Level"
-                    :assessment-id="assessmentId"
-                    filled flat dense
-                    class="q-mb-sm"
-                />
-                <q-banner rounded dense  class="text-caption q-mb-md">
-                  If the score is below
-                  <q-chip dense color="grey" text-color="white" :label="proxyMaturity.threshold ? numberFormat(proxyMaturity.threshold, 2) : '' " style="min-width:38px" />
-                  hold back at
-                  <q-chip dense color="grey" text-color="white" :label="proxyMaturity.level?.name ?? ''" class="ellipsis" style="min-width:76px;max-width:120px" />
-                </q-banner>
-                <div class="text-right">
-                  <q-btn label="Cancel" rounded dense flat padding="2px 12px" v-close-popup />
-                  <q-btn label="Save" icon="save" color="primary" rounded dense padding="2px 12px" :loading="loading === 'updateQuestion'" v-close-popup @click="updateQuestionMaturity" />
-                </div>
-              </q-popup-edit>
-            </q-chip>
-            <q-separator vertical inset spaced />
-            <q-input
-              v-model="local.weight"
-              type="number"
-              label="Weight"
-              name="weight"
-              dense
-              filled
-              options-cover
-              hide-dropdown-icon
-              style="width:72px"
-              :min="0"
-              :max="5"
-              :step="0.01"
-              @update:model-value="debouncedUpdateQuestion"
-            />
-            <q-separator vertical inset spaced />
+                <q-popup-edit :model-value="local.maturityThreshold" fit cover transition-hide="scale" transition-show="scale" style="width:300px;max-width:90vw" @show="proxyMaturity.threshold = local.maturityThreshold; proxyMaturity.level = local.maturityLevel">
+                  <q-input
+                      v-model="proxyMaturity.threshold"
+                      label="Maturity Threshold"
+                      filled flat dense
+                      class="q-mb-sm"
+                      clearable
+                      type="number"
+                      :min="0"
+                      :max="5"
+                      :step="0.01"
+                      autofocus
+                  />
+                  <MaturityLevelFilter
+                      v-model="proxyMaturity.level"
+                      label="Maturity Level"
+                      :assessment-id="assessmentId"
+                      filled flat dense
+                      class="q-mb-sm"
+                  />
+                  <q-banner rounded dense  class="text-caption q-mb-md">
+                    If the score is below
+                    <q-chip dense color="grey" text-color="white" :label="proxyMaturity.threshold ? numberFormat(proxyMaturity.threshold, 2) : '' " style="min-width:38px" />
+                    hold back at
+                    <q-chip dense color="grey" text-color="white" :label="proxyMaturity.level?.name ?? ''" class="ellipsis" style="min-width:76px;max-width:120px" />
+                  </q-banner>
+                  <div class="text-right">
+                    <q-btn label="Cancel" rounded dense flat padding="2px 12px" v-close-popup />
+                    <q-btn label="Save" icon="save" color="primary" rounded dense padding="2px 12px" :loading="loading === 'updateQuestion'" v-close-popup @click="updateQuestionMaturity" />
+                  </div>
+                </q-popup-edit>
+              </q-chip>
+              <q-separator vertical inset spaced />
+            </template>
             <q-btn round flat color="grey" size="md" icon="content_copy" :loading="loading === 'duplicateQuestion'" @click="duplicateQuestion">
               <q-tooltip>Duplicate</q-tooltip>
             </q-btn>
@@ -142,6 +135,7 @@
                   >
                     <template #append>
                       <q-select
+                          v-if="local.isScore"
                         v-model="opt.score"
                         name="score"
                         dense
@@ -194,7 +188,7 @@ const emit = defineEmits(['update:modelValue', 'delete', 'duplicate'])
 
 const $q = useQuasar()
 const loading = ref('')
-const local = reactive({ id: '', text: '', position: 0, weight: 1, maturityThreshold: null, maturityLevel: null, responseOptions: [] })
+const local = reactive({ id: '', text: '', position: 0, isScore: true, maturityThreshold: null, maturityLevel: null, responseOptions: [] })
 const proxyMaturity = reactive({ threshold: '', pillar: {id: null, name: ''} })
 const showCheck = ref(false)
 const addOptionDialog = ref(false)
@@ -207,7 +201,7 @@ const updateQuestion = () => {
   api()
     .put(`/questions/${local.id}`, {
       text: local.text,
-      weight: local.weight,
+      isScore: local.isScore,
       maturityThreshold: local?.maturityThreshold ?? null,
       maturityLevelId: local?.maturityLevel?.['id'] ?? null,
     })
