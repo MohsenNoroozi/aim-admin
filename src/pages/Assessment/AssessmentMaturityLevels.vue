@@ -24,7 +24,7 @@
             :disabled="loading === 'updateMaturityLevels'"
             @change="v => {boundaries = v;updateMaturityLevels()}"
             :min="0"
-            :max="5"
+            :max="4"
             :step="0.01"
             :lazy="false"
             :tooltips="true"
@@ -76,7 +76,7 @@
                     @update:model-value="v => setLevelMin(index, v)"
                     dense filled type="number" label="Min"
                     :disable="index === 0 || loading === 'updateMaturityLevels'"
-                    :min="0" :max="5" :step="0.01"
+                    :min="0" :max="4" :step="0.01"
                     :debounce="750"
                     style="width:128px" />
               </div>
@@ -86,7 +86,7 @@
                     @update:model-value="v => setLevelMax(index, v)"
                     dense filled type="number" label="Max"
                     :disable="index === levels.length - 1 || loading === 'updateMaturityLevels'"
-                    :min="0" :max="5" :step="0.01"
+                    :min="0" :max="4" :step="0.01"
                     :debounce="750"
                     style="width:128px" />
               </div>
@@ -120,14 +120,14 @@ const minGap = 0.01
 const $q = useQuasar()
 const loading = ref('')
 const levels = ref([])
-const boundaries = ref([0, 5])
+const boundaries = ref([0, 4])
 
 const levelMarkers = computed(() => {
   if (!levels.value?.length) return []
   const b = boundaries.value
   return levels.value.map((level, index) => {
-    const min = (b[index] ?? 0) * 20
-    const max = (b[index + 1] ?? 5) * 20
+    const min = (b[index] ?? 0) * 25
+    const max = (b[index + 1] ?? 4) * 25
     const center = (min + max) / 2
     return {
       id: level.id,
@@ -143,30 +143,30 @@ const levelMarkers = computed(() => {
  * Normalize boundaries (no overlap / no crossing / endpoints pinned)
  */
 const normalizeBoundaries = next => {
-  const arr = Array.isArray(next) ? [...next] : [0, 5]
-  if (arr.length < 2) return [0, 5]
+  const arr = Array.isArray(next) ? [...next] : [0, 4]
+  if (arr.length < 2) return [0, 4]
 
   // clamp + round
   for (let i = 0; i < arr.length; i++) {
     const n = Number(arr[i])
     arr[i] = Number.isFinite(n) ? Number(n.toFixed(2)) : 0
-    arr[i] = Math.max(0, Math.min(5, arr[i]))
+    arr[i] = Math.max(0, Math.min(4, arr[i]))
   }
 
   // pin endpoints
   arr[0] = 0
-  arr[arr.length - 1] = 5
+  arr[arr.length - 1] = 4
 
   // sort inner points
   const inner = arr.slice(1, -1).sort((a, b) => a - b)
-  const out = [0, ...inner, 5]
+  const out = [0, ...inner, 4]
 
   // enforce min gap L->R
   for (let i = 1; i < out.length; i++) {
     const minAllowed = out[i - 1] + minGap
     if (i === out.length - 1) {
-      out[i] = 5
-      out[i - 1] = Math.min(out[i - 1], 5 - minGap)
+      out[i] = 4
+      out[i - 1] = Math.min(out[i - 1], 4 - minGap)
     } else {
       out[i] = Math.max(out[i], minAllowed)
     }
@@ -179,17 +179,17 @@ const normalizeBoundaries = next => {
   }
 
   out[0] = 0
-  out[out.length - 1] = 5
+  out[out.length - 1] = 4
   return out
 }
 
 /**
  * Inputs (Min/Max) editing
  */
-const clampInt = x => {
-  const n = Number(x.toFixed(2))
+const clampInt = (x) => {
+  const n = Number(x)
   if (!Number.isFinite(n)) return 0
-  return Math.max(0, Math.min(5, n))
+  return Math.min(4, Math.max(0, Math.round(n * 100) / 100))
 }
 
 const setLevelMin = (levelIndex, raw) => {
@@ -223,7 +223,7 @@ const updateMaturityLevel = (field, index) => {
 }
 
 const updateMaturityLevels = focusIndex => {
-  if (levels.value.length < 2) boundaries.value = [0, 5]
+  if (levels.value.length < 2) boundaries.value = [0, 4]
   loading.value = 'updateMaturityLevels'
   api()
       .put(`assessments/${props.assessment?.id}/maturity-levels`, {
@@ -256,7 +256,7 @@ const updateMaturityLevels = focusIndex => {
 const addLevel = () => {
   let bestIdx = 0
   if (levels.value.length < 1) {
-    boundaries.value = [0, 5]
+    boundaries.value = [0, 4]
   } else {
     // Insert the new level after splitting the largest range
     const b = boundaries.value
@@ -358,11 +358,11 @@ watch(() => levels.value?.length, len => {
         return
       }
 
-      // If boundaries too long, remove inner handles from the end (keep 0/5)
+      // If boundaries too long, remove inner handles from the end (keep 0/4)
       if (boundaries.value.length > desired) {
         const b = [...boundaries.value]
         while (b.length > desired) {
-          // remove the last inner handle (before 5)
+          // remove the last inner handle (before 4)
           b.splice(b.length - 2, 1)
         }
         boundaries.value = normalizeBoundaries(b)
