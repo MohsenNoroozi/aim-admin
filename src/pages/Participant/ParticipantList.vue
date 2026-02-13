@@ -58,27 +58,16 @@
                 <q-td class="text-center">
                   <q-item dense :to="{name: 'Participant', params: {id: props.row.id}}" target="_blank">
                     <q-item-section>
-                      <q-item-label lines="1">{{ props.row?.['completedAt'] ? date.formatDate(props.row?.['completedAt'], 'DD/MM/YYYY H:m') : 'UNKNOWN' }}</q-item-label>
-                      <q-item-label v-if="props.row?.['completedAt']" caption>
-                        <q-chip icon="access_time" dense color="grey-4" size="12px" :label="date.getDateDiff(props.row?.['completedAt'], props.row?.['startedAt'], 'minutes') + ' min'" />
-                      </q-item-label>
+                      <q-item-label lines="1">{{ props.row?.['startedAt'] ? date.formatDate(props.row?.['startedAt'], 'DD/MM/YYYY H:m') : '' }}</q-item-label>
                     </q-item-section>
                   </q-item>
                 </q-td>
                 <q-td class="text-center">
-                  <router-link :to="{name: 'Participant', params: {id: props.row.id}}">
-                    <code>{{ props.row?.meta.ip ?? '' }}</code>
-                  </router-link>
-                </q-td>
-                <q-td class="text-center">
-                  <router-link :to="{name: 'Participant', params: {id: props.row.id}}" class="items-center">
-                    <SatisfactionComponent :satisfaction="Number(props.row['satisfaction'])" size="md" />
-                  </router-link>
-                </q-td>
-                <q-td>
-                  <router-link :to="{name: 'Participant', params: {id: props.row.id}}">
-                    <p class="ellipsis-2-lines text-caption">{{ props.row?.feedback ?? '' }}</p>
-                  </router-link>
+                  <q-item dense :to="{name: 'Participant', params: {id: props.row.id}}" target="_blank">
+                    <q-item-section>
+                      <q-item-label lines="1">{{ props.row?.['completedAt'] ? date.formatDate(props.row?.['completedAt'], 'DD/MM/YYYY H:m') : '' }}</q-item-label>
+                    </q-item-section>
+                  </q-item>
                 </q-td>
               </q-tr>
             </template>
@@ -119,15 +108,12 @@
 import {ref, watch} from "vue"
 import {date} from "quasar"
 import {api} from "boot/xhr.js"
-import SatisfactionComponent from "components/SatisfactionComponent.vue"
 import AssessmentsFilter from "components/Filter/AssessmentsFilter.vue"
 
 const columns = [
   {name: 'assessment', label: 'Assessment', field: 'assessment', sortable: true},
-  {name: 'completedAt', label: 'Date/Time', field: 'completedAt', sortable: true},
-  {name: 'ip', label: 'IP', field: 'ip', sortable: true},
-  {name: 'satisfaction', label: 'Satisfaction', field: 'satisfaction', sortable: true},
-  {name: 'feedback', label: 'Feedback', field: 'feedback', sortable: true},
+  {name: 'startedAt', label: 'Started At', field: 'completedAt', sortable: true},
+  {name: 'completedAt', label: 'Completed At', field: 'completedAt', sortable: true},
 ]
 
 const loading = ref('')
