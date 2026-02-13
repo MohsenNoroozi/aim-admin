@@ -120,8 +120,8 @@ const pagination = ref({
 const columns = [
   {name: 'title', label: 'Title', field: 'title', sortable: true},
   {name: 'uuid', label: 'UUID', field: 'uuid', sortable: true},
-  {name: 'startsAt', label: 'Available from', field: 'startsAt', sortable: true},
-  {name: 'expiresAt', label: 'Due at', field: 'expiresAt', sortable: true},
+  {name: 'startsAt', label: 'Start Date', field: 'startsAt', sortable: true},
+  {name: 'expiresAt', label: 'End Date', field: 'expiresAt', sortable: true},
   {name: 'isActive', label: 'Active', field: 'isActive', sortable: true},
   {name: 'organisation', label: 'Organisation', field: 'organisation', sortable: true},
 ]
