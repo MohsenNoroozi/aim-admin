@@ -3,28 +3,28 @@ import { useUserStore } from 'stores/user-store.js'
 
 const authCheck = async (to, from, next) => {
   try {
-    if (LocalStorage.hasItem('assess-lite:user:auth')) {
+    if (LocalStorage.hasItem('aim:user:auth')) {
       const userStore = useUserStore()
-      if (!userStore.user && LocalStorage.hasItem('assess-lite:user:auth')) {
+      if (!userStore.user && LocalStorage.hasItem('aim:user:auth')) {
         await userStore.fetchUser()
       }
       return next()
     } else {
-      LocalStorage.setItem('assess-lite:user:redirect', to.fullPath)
+      LocalStorage.setItem('aim:user:redirect', to.fullPath)
       return next({name: 'Login'})
     }
   } catch (error) {
     console.error('Error during authentication check:', error)
     if (error.response?.status === 401) {
-      LocalStorage.removeItem('assess-lite:user:auth')
+      LocalStorage.removeItem('aim:user:auth')
     }
     return next({name: 'Login'})
   }
 }
 
 const guestCheck = (to, from, next) => {
-  LocalStorage.removeItem('assess-lite:user:redirect')
-  if (!LocalStorage.hasItem('assess-lite:user:auth')) return next()
+  LocalStorage.removeItem('aim:user:redirect')
+  if (!LocalStorage.hasItem('aim:user:auth')) return next()
   else return next({name: 'Root'})
 }
 

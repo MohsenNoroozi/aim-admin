@@ -1,11 +1,11 @@
 version: '3.9'
 
 services:
-  assess-lite-admin:
+  aim-admin:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: assess-lite-admin
+    container_name: aim-admin
     restart: unless-stopped
     expose:
       - "80"
@@ -15,18 +15,18 @@ services:
       - "traefik.enable=true"
 
       # Router (Frontend rule)
-      - "traefik.http.routers.assess-lite-admin.rule=Host(`${TRAEFIK_HOST}`)"
-      - "traefik.http.routers.assess-lite-admin.entrypoints=websecure"
-      - "traefik.http.routers.assess-lite-admin.tls.certresolver=myresolver"
+      - "traefik.http.routers.aim-admin.rule=Host(`${TRAEFIK_HOST}`)"
+      - "traefik.http.routers.aim-admin.entrypoints=websecure"
+      - "traefik.http.routers.aim-admin.tls.certresolver=myresolver"
 
       # Service (Backend target inside container)
-      - "traefik.http.services.assess-lite-admin.loadbalancer.server.port=80"
-      - "traefik.http.services.assess-lite-admin.loadbalancer.server.scheme=http"
+      - "traefik.http.services.aim-admin.loadbalancer.server.port=80"
+      - "traefik.http.services.aim-admin.loadbalancer.server.scheme=http"
 
       # Optional: redirect HTTP → HTTPS (for better UX)
-      - "traefik.http.routers.assess-lite-admin-redirect.rule=Host(`${TRAEFIK_HOST}`)"
-      - "traefik.http.routers.assess-lite-admin-redirect.entrypoints=web"
-      - "traefik.http.routers.assess-lite-admin-redirect.middlewares=redirect-to-https"
+      - "traefik.http.routers.aim-admin-redirect.rule=Host(`${TRAEFIK_HOST}`)"
+      - "traefik.http.routers.aim-admin-redirect.entrypoints=web"
+      - "traefik.http.routers.aim-admin-redirect.middlewares=redirect-to-https"
       - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
 
 networks:

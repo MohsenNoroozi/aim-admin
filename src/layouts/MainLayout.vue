@@ -141,7 +141,7 @@ import {storeToRefs} from "pinia"
 import {useUserStore} from "stores/user-store.js"
 import {api} from "boot/xhr.js"
 
-const appName = import.meta.env.VITE_APP_NAME ?? 'Assess Lite'
+const appName = import.meta.env.VITE_APP_NAME ?? 'Aim'
 const $q = useQuasar()
 const route = useRoute()
 const router = useRouter()
@@ -179,8 +179,8 @@ const onScroll = info => scrollYPosition.value = info.position.top
 
 const logout = () => {
   userStore.setUserData(null)
-  $q.localStorage.removeItem('assess-lite:user:auth')
-  $q.localStorage.setItem('assess-lite:user:redirect', route.fullPath)
+  $q.localStorage.removeItem('aim:user:auth')
+  $q.localStorage.setItem('aim:user:redirect', route.fullPath)
   router.push({name: 'Login'})
   api().post('logout').catch(() => {})
 }

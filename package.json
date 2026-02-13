@@ -1,8 +1,8 @@
 {
-  "name": "assesslite",
+  "name": "aim",
   "version": "0.0.1",
   "description": "Lightweight Likert assessment platform for orgs with intro, questions, demographics, and outro pages, anonymous responses, and simple analytics.",
-  "productName": "Assess Lite",
+  "productName": "Aim",
   "author": "Mohsen Noroozi <mohsen@jdd.agency>",
   "type": "module",
   "private": true,

@@ -88,8 +88,8 @@ const login = () => {
     .get('/sanctum/csrf-cookie')
     .then(() => api().post('/login', {email: email.value, password: password.value}))
     .then(() => {
-      $q.localStorage.setItem('assess-lite:user:auth', '1')
-      router.replace($q.localStorage.getItem('assess-lite:user:redirect') || {name: 'Root'})
+      $q.localStorage.setItem('aim:user:auth', '1')
+      router.replace($q.localStorage.getItem('aim:user:redirect') || {name: 'Root'})
     })
     .catch(() => {
       password.value = ''

@@ -15,10 +15,10 @@ const handleError = (err) => {
   } else if (err.response.status === 422) {
     msg = (err.response?.data?.errors?.[0]?.['msg'] || Object.values(err.response?.data)?.[0] || 'The given data was invalid.')
   } else if (err.response.status === 401 || err.response.status === 419) {
-    LocalStorage.removeItem('assess-lite:user:auth')
+    LocalStorage.removeItem('aim:user:auth')
     setUserData(null)
     if (!window.location.pathname.includes('/login')) {
-      LocalStorage.setItem('assess-lite:user:redirect', window.location.pathname)
+      LocalStorage.setItem('aim:user:redirect', window.location.pathname)
       Router.replace({ name: 'Login' })
     }
   } else if (err.response.status === 403) {

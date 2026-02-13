@@ -156,7 +156,7 @@ const resetPassword = () => {
         token: token.value,
       }))
       .then(r => {
-        $q.localStorage.removeItem('assess-lite:user:auth')
+        $q.localStorage.removeItem('aim:user:auth')
         userStore.setUserData(null)
         $q.notify({type: "positive", message: r.data.message ?? 'Password reset successfully!'})
         state.value = 'success'
