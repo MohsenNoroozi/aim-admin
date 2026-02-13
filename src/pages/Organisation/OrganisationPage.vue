@@ -42,7 +42,6 @@
 
       <div class="q-px-md q-px-sm-lg q-px-md-xl">
         <q-tabs outside-arrows mobile-arrows active-color="primary" indicator-color="primary" no-caps stretch align="left">
-          <q-route-tab :ripple="false" :to="{name: 'Organisation Overview'}" label="Overview" exact replace/>
           <q-route-tab :ripple="false" :to="{name: 'Organisation Assessments'}" label="Assessments" exact replace/>
           <q-route-tab :ripple="false" :to="{name: 'Organisation Details'}" label="Settings" exact replace/>
         </q-tabs>

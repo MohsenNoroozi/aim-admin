@@ -25,30 +25,56 @@
           <q-input v-model="organisation.name" :loading="loading === 'update-name'" bottom-slots debounce="750" filled
                    input-class="text-h6 text-bold"
                    label="Name" @update:model-value="updateOrganisation('name')"/>
-          <q-input v-model="organisation['description']" filled label="Description" rows="6" type="textarea"
-                   @update:model-value="updateOrganisation('description')"/>
-        </q-card-section>
-      </q-card>
-      <q-card class="q-mb-md">
-        <q-card-section>
-          <div class="section-title">Social</div>
-          <div class="row q-col-gutter-md">
-            <div v-for="field in socialFields" :key="field.name" class="col-12 col-md-6">
-              <q-input
-                v-model="organisation[field.name]"
-                :label="field.label"
-                :loading="loading === `updateOrganisation-${field.name}`"
-                debounce="750"
-                outlined
-                type="url"
-                @update:model-value="updateOrganisation(field.name)"
-              >
-                <template v-if="organisation[field.name]" v-slot:append>
-                  <q-btn flat icon="open_in_new" round size="sm" @click="openURL(organisation[field.name])" />
-                </template>
-              </q-input>
-            </div>
-          </div>
+
+          <q-input
+              v-model="organisation['websiteLink']"
+              @update:model-value="updateOrganisation('websiteLink')"
+              label="Website"
+              :loading="loading === `updateOrganisation-websiteLink`"
+              debounce="750"
+              filled
+              bottom-slots
+              type="url"
+              :rules="[v => !v || v.startsWith('https://') || 'URL must start with https://']"
+              placeholder="https://example.com"
+              lazy-rules
+          >
+            <template v-if="organisation.websiteLink" v-slot:append>
+              <q-btn
+                  flat
+                  icon="open_in_new"
+                  round
+                  size="sm"
+                  @click="openURL(organisation.websiteLink)"
+              />
+            </template>
+          </q-input>
+
+          <div class="text-subtitle2 text-grey-8">Description</div>
+          <q-editor
+              :model-value="organisation?.description ?? ''"
+              @update:model-value="v => organisation.description = v"
+              :loading="loading === `updateOrganisation-description`"
+              :toolbar="[
+                [
+                  { label: $q.lang.editor.align, icon: $q.iconSet.editor.align, fixedLabel: true, options: ['left', 'center', 'right', 'justify'] },
+                  'unordered', 'ordered', 'outdent', 'indent'
+                ],
+                ['bold', 'italic', 'strike', 'underline', 'subscript', 'superscript'],
+                ['hr', 'link'],
+                [
+                  { label: $q.lang.editor.formatting, icon: $q.iconSet.editor.formatting, list: 'no-icons', options: [ 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'code' ] },
+                  'removeFormat'
+                ],
+                ['save']
+              ]"
+              height="192px"
+              placeholder="Type your text here"
+          >
+            <template v-slot:save>
+              <q-btn color="primary" icon="save" label="Save" padding="2px 8px" size="12px" @click="updateOrganisation('description')" />
+            </template>
+          </q-editor>
         </q-card-section>
       </q-card>
     </div>
@@ -71,13 +97,6 @@ const props = defineProps({
     required: true
   },
 }), {organisation} = toRefs(props)
-
-const socialFields = [
-  {name: 'websiteLink', label: 'Website'},
-  {name: 'facebookLink', label: 'Facebook Link'},
-  {name: 'youtubeLink', label: 'Youtube Link'},
-  {name: 'twitterLink', label: 'Twitter Link'},
-]
 
 const $q = useQuasar()
 const router = useRouter()
