@@ -17,7 +17,7 @@
       </q-card>
       <q-card class="q-mb-md">
         <q-card-section>
-          <div class="section-title">Available from</div>
+          <div class="section-title">Start Date</div>
           <DateComponent
             :model-value="assessment?.['startsAt'] ?? null"
             @update:model-value="v => updateAssessment('startsAt', v)"
@@ -27,7 +27,7 @@
       </q-card>
       <q-card class="q-mb-md">
         <q-card-section>
-          <div class="section-title">Duo to</div>
+          <div class="section-title">End Date</div>
           <DateComponent
             :model-value="assessment?.['expiresAt'] ?? null"
             @update:model-value="v => updateAssessment('expiresAt', v)"
@@ -39,7 +39,7 @@
       <q-card class="q-mb-md">
         <q-card-section>
           <div class="section-title">
-            Estimated Duration
+            Average Duration
             <q-spinner-ios v-if="loading === 'update-estimatedDuration'" class="q-mx-xs" size="11px"  />
           </div>
           <div class="field-width">
@@ -90,6 +90,82 @@
 
       <AssessmentTips :assessment="assessment" />
 
+      <q-card class="q-mb-md">
+        <q-card-section>
+          <q-item class="q-pa-none q-mb-md">
+            <q-item-section>
+              <q-item-label lines="1">
+                <span class="section-title">Completion Settings</span>
+              </q-item-label>
+              <q-item-label caption lines="1">Content and actions shown after the participant completes the assessment.</q-item-label>
+            </q-item-section>
+          </q-item>
+
+          <div class="q-mb-md">
+            <div class="text-subtitle2 text-grey-8">Outro Text</div>
+            <q-editor
+                :model-value="assessment?.outro ?? ''"
+                @update:model-value="v => assessment.outro = v"
+                :loading="loading === 'update-outro'"
+                :toolbar="[
+                  [
+                    { label: $q.lang.editor.align, icon: $q.iconSet.editor.align, fixedLabel: true, options: ['left', 'center', 'right', 'justify'] },
+                    'unordered', 'ordered', 'outdent', 'indent'
+                  ],
+                  ['bold', 'italic', 'strike', 'underline', 'subscript', 'superscript'],
+                  ['hr', 'link'],
+                  [
+                    { label: $q.lang.editor.formatting, icon: $q.iconSet.editor.formatting, list: 'no-icons', options: [ 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'code' ] },
+                    'removeFormat'
+                  ],
+                  ['save']
+                ]"
+                height="192px"
+                placeholder="Type your text here"
+            >
+              <template v-slot:save>
+                <q-btn color="primary" icon="save" label="Save" padding="2px 8px" size="12px" @click="updateAssessment('outro', assessment.outro)" />
+              </template>
+            </q-editor>
+          </div>
+
+          <q-input
+              v-model="assessment.redirectUrl"
+              @update:model-value="v => updateAssessment('redirectUrl', v)"
+              label="Redirect URL"
+              :loading="loading === 'update-redirectUrl'"
+              debounce="750"
+              outlined
+              bottom-slots
+              type="url"
+              :rules="[v => !v || v.startsWith('https://') || 'URL must start with https://']"
+              placeholder="https://example.com"
+              lazy-rules
+          >
+            <template v-slot:append>
+              <q-btn
+                  v-if="!assessment.redirectUrl && assessment?.organisation?.['websiteLink']"
+                  flat
+                  icon="language"
+                  round
+                  size="sm"
+                  @click="assessment.redirectUrl = assessment.organisation['websiteLink'];updateAssessment('redirectUrl', assessment.redirectUrl)"
+              >
+                <q-tooltip>Use organisation website URL</q-tooltip>
+              </q-btn>
+              <q-btn
+                  v-if="assessment.redirectUrl"
+                  flat
+                  icon="open_in_new"
+                  round
+                  size="sm"
+                  @click="openURL(assessment.redirectUrl)"
+              />
+            </template>
+          </q-input>
+        </q-card-section>
+      </q-card>
+
       <q-btn :loading="loading === 'deleteAssessment'" color="negative" icon="delete" label="Delete Assessment" outline @click="confirmAssessmentDelete"/>
     </div>
   </div>
@@ -97,7 +173,7 @@
 
 <script setup>
 import {nextTick, ref, toRefs, watch} from "vue"
-import {debounce, useQuasar} from "quasar"
+import {debounce, openURL, useQuasar} from "quasar"
 import {useRouter} from "vue-router"
 import {api} from "boot/xhr.js"
 import AssessmentTips from "pages/Assessment/AssessmentTips.vue"

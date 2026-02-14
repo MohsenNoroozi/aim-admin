@@ -70,7 +70,7 @@ const routes = [
             path: ':id',
             props: true,
             name: 'Organisation',
-            redirect: {name: 'Organisation Assessments'},
+            redirect: {name: 'Organisation Details'},
             component: () => import('pages/Organisation/OrganisationPage.vue'),
             children: [
               {
