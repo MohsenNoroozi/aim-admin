@@ -19,7 +19,7 @@
             clickable
             @click="activeTab = i"
           >
-            <q-item-section>Page {{ i + 1 }}</q-item-section>
+            <q-item-section>Page {{ i + 1 }}: {{ p?.title || p?.pillar?.name || '' }}</q-item-section>
             <q-item-section side>
               <q-icon v-if="!p.isActive" name="unpublished" color="grey-5" size="xs" />
             </q-item-section>
