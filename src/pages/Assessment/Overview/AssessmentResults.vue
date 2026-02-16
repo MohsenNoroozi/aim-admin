@@ -1,9 +1,8 @@
 <template>
   <div class="row reverse q-col-gutter-md">
     <div class="col-12 col-md-auto">
-      <AssessmentOverviewKPIs
+      <AssessmentResultsKPIs
           :participantsCount="data.participantsCount"
-          :avgSatisfaction="data.avgSatisfaction"
           :overallScore="data.overallScore"
           :assessmentLevel="data.assessmentLevel"
           :loading="loading"
@@ -11,12 +10,12 @@
       />
     </div>
     <div class="col-12 col-md">
-      <AssessmentOverviewPillars :pillars="data.pillars" :loading="loading" />
+      <AssessmentResultsPillars :pillars="data.pillars" :loading="loading" />
     </div>
   </div>
   <div class="row reverse q-col-gutter-md">
     <div class="col-12">
-      <AssessmentOverviewQuestions />
+      <AssessmentResultsQuestions />
     </div>
   </div>
 </template>
@@ -25,9 +24,9 @@
 import {onMounted, ref} from "vue"
 import {useRoute} from "vue-router"
 import {api} from 'boot/xhr'
-import AssessmentOverviewKPIs from "pages/Assessment/Overview/AssessmentOverviewKPIs.vue"
-import AssessmentOverviewPillars from "pages/Assessment/Overview/AssessmentOverviewPillars.vue"
-import AssessmentOverviewQuestions from "pages/Assessment/Overview/AssessmentOverviewQuestions.vue"
+import AssessmentResultsKPIs from "pages/Assessment/Overview/AssessmentResultsKPIs.vue"
+import AssessmentResultsPillars from "pages/Assessment/Overview/AssessmentResultsPillars.vue"
+import AssessmentResultsQuestions from "pages/Assessment/Overview/AssessmentResultsQuestions.vue"
 
 defineProps({
   assessment: {type: Object, default: () => ({pillars: []})},
@@ -37,7 +36,6 @@ const route = useRoute()
 const loading = ref(false)
 const data = ref({
   participantsCount: 0,
-  avgSatisfaction: 0,
   overallScore: 0,
   pillars: [],
   assessmentLevel: null,

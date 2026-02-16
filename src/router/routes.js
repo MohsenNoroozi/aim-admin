@@ -112,7 +112,7 @@ const routes = [
             path: ':id',
             props: true,
             name: 'Assessment',
-            redirect: {name: 'Assessment Overview'},
+            redirect: {name: 'Assessment Results'},
             component: () => import('pages/Assessment/AssessmentPage.vue'),
             children: [
               {
@@ -134,9 +134,9 @@ const routes = [
                 meta: {menuItem: 'Assessment List',}
               },
               {
-                path: 'overview',
-                name: 'Assessment Overview',
-                component: () => import('pages/Assessment/Overview/AssessmentOverview.vue'),
+                path: 'results',
+                name: 'Assessment Results',
+                component: () => import('pages/Assessment/Overview/AssessmentResults.vue'),
                 meta: {menuItem: 'Assessment List',}
               },
             ],

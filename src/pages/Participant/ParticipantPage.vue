@@ -14,7 +14,7 @@
               {{ submission['completedAt'] ? date.formatDate(submission['completedAt'], 'DD/MM/YYYY HH:mm') : '' }}
               <q-chip icon="access_time" color="grey-4" size="12px" :label="date.getDateDiff(submission['completedAt'], submission['startedAt'], 'minutes') + ' min'" />
             </div>
-            <q-item :to="{name: 'Assessment Overview', params: {id: submission?.assessment?.id}}" dense class="text-grey-4 border-dashed rounded-borders q-mt-sm" clickable style="width:256px" target="_blank">
+            <q-item :to="{name: 'Assessment Results', params: {id: submission?.assessment?.id}}" dense class="text-grey-4 border-dashed rounded-borders q-mt-sm" clickable style="width:256px" target="_blank">
               <q-item-section thumbnail class="q-pl-xs">
                 <q-avatar size="md" class="bg-grey-4">
                   <q-img v-if="submission?.assessment?.organisation?.logo" :src="submission.assessment.organisation.logo" class="bg-teal-1 rounded-borders opacity-40">
