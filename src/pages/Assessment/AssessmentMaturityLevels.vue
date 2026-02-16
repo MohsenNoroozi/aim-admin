@@ -91,6 +91,30 @@
                     style="width:128px" />
               </div>
               <div class="col-auto">
+                <q-input
+                    v-model="element.color"
+                    label="Colour"
+                    stack-label
+                    filled
+                    dense
+                    :debounce="1500"
+                    @update:model-value="() => updateMaturityLevel('color', index)"
+                    style="width:166px"
+                >
+                  <template v-slot:prepend>
+                    <div :style="`color:${element?.color ?? 'transparent'}`">&#9679;</div>
+                  </template>
+                  <template v-slot:append>
+                    <q-icon name="colorize" class="cursor-pointer" size="sm">
+                      <q-popup-proxy cover transition-show="scale" transition-hide="scale" @before-show="proxyColor = element?.color ?? ''">
+                        <q-color v-model="proxyColor" flat square />
+                        <q-btn label="OK" color="primary" flat square stretch class="full-width" v-close-popup @click="element.color = proxyColor;updateMaturityLevel('color', index)" />
+                      </q-popup-proxy>
+                    </q-icon>
+                  </template>
+                </q-input>
+              </div>
+              <div class="col-auto">
                 <q-btn flat round dense icon="delete" color="negative" :disable="loading === 'updateMaturityLevels'" @click="deleteLevel(index)"  />
               </div>
             </div>
@@ -121,6 +145,7 @@ const $q = useQuasar()
 const loading = ref('')
 const levels = ref([])
 const boundaries = ref([0, 4])
+const proxyColor = ref('')
 
 const levelMarkers = computed(() => {
   if (!levels.value?.length) return []
