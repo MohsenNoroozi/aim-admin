@@ -52,6 +52,15 @@ const chartOptions = computed(() => ({
       borderRadiusApplication: 'end'
     }
   },
+  fill: {
+    type: "gradient",
+    gradient: {
+      shadeIntensity: 1,
+      opacityFrom: 0.7,
+      opacityTo: 0.9,
+      stops: [0, 90, 100]
+    }
+  },
   title: {
     text: props.title,
     align: 'left',

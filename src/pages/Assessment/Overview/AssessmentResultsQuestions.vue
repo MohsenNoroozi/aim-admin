@@ -14,39 +14,50 @@
 
     <q-tab-panels v-model="activePage" animated>
       <q-tab-panel v-for="page in pillarPages" :key="page.id" :name="page.id">
-        <q-list separator dense>
-          <q-item v-for="(question, i) in page.questions" :key="question.id">
-            <q-item-section thumbnail>
-              <q-item-label>{{ i + 1 }}</q-item-label>
-            </q-item-section>
-            <q-item-section>
-              <q-item-label lines="1">{{ question.text }}</q-item-label>
-            </q-item-section>
-            <q-item-section v-if="question?.['maturityLevel']?.['name'] && (question?.['avgScore'] < question?.['maturityThreshold'])" side>
-              <q-chip :label="question['maturityLevel']['name']" color="positive" text-color="white" />
-              <q-tooltip :delay="500" anchor="top left">Maturity Level</q-tooltip>
-            </q-item-section>
-            <q-item-section v-if="Number(question?.['weight'] ?? 1) !== 1" side>
-              <q-chip :label="'x' + question['weight']" color="teal" text-color="white" dense />
-              <q-tooltip :delay="500" anchor="top left">Weight</q-tooltip>
-            </q-item-section>
-            <q-item-section side class="relative-position">
-              <q-avatar color="primary" text-color="white" size="lg">
+        <q-table class="table-fixed"
+            :rows="page?.questions || []"
+            :columns="questionColumns"
+            row-key="id"
+            flat
+            separator="horizontal"
+            hide-pagination
+            wrap-cells
+            :pagination="{ rowsPerPage: 0 }"
+        >
+          <template #body="props">
+            <q-tr>
+              <q-td class="text-center" style="min-width:60px">
+                {{ props.row?.['questionNumber'] }}
+              </q-td>
+              <q-td>
+                <div class="ellipsis-2-lines">{{ props.row.text }}</div>
+              </q-td>
+              <q-td class="text-center" style="min-width:99px">
                 <div class="text-subtitle2 text-bold">
-                  {{ numberFormat(question?.['avgScore'] ?? 0, 2) }}
+                  {{ numberFormat(props.row?.['avgScore'] ?? 0, 2) }}
                 </div>
-              </q-avatar>
-              <q-tooltip :delay="500" anchor="top right">Score</q-tooltip>
-            </q-item-section>
-          </q-item>
-        </q-list>
+              </q-td>
+              <q-td class="text-center">
+                <q-chip color="positive" text-color="white" dense>
+                  {{ getMaturityLevel(props.row?.['avgScore'] ?? 0)?.name ?? '' }}
+                  <span v-if="props.row?.maturityLevel?.name"><span class="q-mx-xs">&#8594;</span>{{ props.row.maturityLevel.name }}</span>
+                </q-chip>
+              </q-td>
+              <q-td>
+                <div class="text-caption text-grey ellipsis-2-lines">
+                  {{ props.row?.['avgResponseOption']?.['label'] ?? '' }}
+                </div>
+              </q-td>
+            </q-tr>
+          </template>
+        </q-table>
       </q-tab-panel>
     </q-tab-panels>
   </q-card>
 </template>
 
 <script setup>
-import {computed, onMounted, ref, watch} from 'vue'
+import {computed, inject, onMounted, ref, watch} from 'vue'
 import {useRoute} from "vue-router"
 import {api} from "boot/xhr.js"
 import {numberFormat} from "boot/helper.js"
@@ -55,6 +66,16 @@ const route = useRoute()
 const loading = ref(false)
 const activePage = ref(null)
 const pages = ref([])
+
+const questionColumns = [
+  {name: 'questionNumber', label: '#', field: 'questionNumber', align: 'center', sortable: true},
+  {name: 'text', label: 'Question', field: 'text', align: 'left', sortable: true},
+  {name: 'score', label: 'Score', field: 'avgScore', align: 'center', sortable: true},
+  {name: 'maturity', label: 'Maturity Level', field: row => row?.maturityLevel?.name, align: 'center', sortable: true},
+  {name: 'avgResponseOption', label: 'Description', field: row => row?.['avgResponseOption']?.label, align: 'left', sortable: true}
+]
+
+const getMaturityLevel = inject('getMaturityLevel')
 
 const pillarPages = computed(() => pages.value.filter(p => !!p.pillar))
 
@@ -68,3 +89,7 @@ onMounted(() => {
       .finally(() => loading.value = false)
 })
 </script>
+
+<style lang="scss" scoped>
+
+</style>
