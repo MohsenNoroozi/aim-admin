@@ -263,7 +263,7 @@ const updateMaturityLevels = focusIndex => {
         }))
       })
       .then(r => {
-        Object.assign(assessment.value['maturityLevels'], r.data)
+        assessment.value.maturityLevels = Array.isArray(r.data) ? [...r.data] : []
         $q.notify({type: "positive", message: 'Maturity-levels updated successfully'})
       })
       .finally(() => loading.value = '')

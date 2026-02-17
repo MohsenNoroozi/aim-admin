@@ -10,7 +10,7 @@
       />
     </div>
     <div class="col-12 col-md">
-      <AssessmentResultsPillars :pillars="data.pillars" :loading="loading" />
+      <AssessmentResultsPillars :pillars="data.pillars" :maturity-levels="assessment?.maturityLevels ?? []" :loading="loading" />
     </div>
   </div>
   <div class="row reverse q-col-gutter-md">
@@ -29,7 +29,13 @@ import AssessmentResultsPillars from "pages/Assessment/Overview/AssessmentResult
 import AssessmentResultsQuestions from "pages/Assessment/Overview/AssessmentResultsQuestions.vue"
 
 defineProps({
-  assessment: {type: Object, default: () => ({pillars: []})},
+  assessment: {
+    type: Object,
+    default: () => ({
+      pillars: [],
+      maturityLevels: [],
+    })
+  },
 })
 
 const route = useRoute()
