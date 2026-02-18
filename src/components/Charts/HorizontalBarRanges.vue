@@ -16,6 +16,7 @@ import {numberFormat} from "boot/helper.js"
 const props = defineProps({
   series: {type: Array, default: () => []},
   ranges: {type: Array, default: () => []}, // [{min,max,color}, ...]
+  resolveColor: { type: Function, default: () => ({}) },
   title: {type: String, default: ''},
   xMin: {type: Number, default: 0},
   xMax: {type: Number, default: 4},
@@ -24,19 +25,30 @@ const props = defineProps({
 const isActive = ref(false)
 
 const xAxisAnnotations = computed(() => {
-  return (props.ranges || [])
-      .filter(r => Number.isFinite(r?.min) && Number.isFinite(r?.max) && r?.color)
-      .map(r => {
-        const x1 = Number(r?.min ?? 0)
-        const x2 = Number(r?.max ?? 0)
-        return {
-          x: Math.min(x1, x2),
-          x2: Math.max(x1, x2),
-          fillColor: r.color,
-          opacity: 0.35,
-          borderColor: 'transparent'
-        }
-      })
+  const ranges = (props.ranges || []).filter(r => Number.isFinite(r?.min) && Number.isFinite(r?.max))
+
+  const count = ranges.length
+  if (!count) return []
+
+  const light = 245   // #f5f5f5
+  const dark  = 170   // #aaaaaa
+  const step  = count > 1 ? (light - dark) / (count - 1) : 0
+
+  return ranges.map((r, i) => {
+    const x1 = Number(r.min)
+    const x2 = Number(r.max)
+
+    const gray = Math.round(light - step * i)
+    const hex = `#${gray.toString(16).padStart(2, '0').repeat(3)}`
+
+    return {
+      x: Math.min(x1, x2),
+      x2: Math.max(x1, x2),
+      fillColor: hex,
+      opacity: 0.35,
+      borderColor: 'transparent'
+    }
+  })
 })
 
 const chartOptions = computed(() => ({
@@ -52,15 +64,6 @@ const chartOptions = computed(() => ({
       borderRadiusApplication: 'end'
     }
   },
-  fill: {
-    type: "gradient",
-    gradient: {
-      shadeIntensity: 1,
-      opacityFrom: 0.7,
-      opacityTo: 0.9,
-      stops: [0, 90, 100]
-    }
-  },
   title: {
     text: props.title,
     align: 'left',
@@ -74,7 +77,13 @@ const chartOptions = computed(() => ({
       color: '#263238'
     },
   },
-  colors: ['#f59e0b'],
+  colors: [
+    ({ w, seriesIndex, dataPointIndex }) => {
+      const val = w?.globals?.series?.[seriesIndex]?.[dataPointIndex]
+      const ml = props.resolveColor?.(val) || {}
+      return ml.color || '#f59e0b'
+    },
+  ],
   yaxis: {
     labels: {
       style: {

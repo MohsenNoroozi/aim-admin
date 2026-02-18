@@ -5,6 +5,7 @@
           v-if="!loading"
           :series="chartSeries"
           :ranges="ranges"
+          :resolve-color="getMaturityLevel"
           title="Overall Results"
       />
     </q-card-section>
@@ -12,8 +13,10 @@
 </template>
 
 <script setup>
-import {computed} from 'vue'
+import {computed, inject} from 'vue'
 import HorizontalBarRanges from "components/Charts/HorizontalBarRanges.vue"
+
+const getMaturityLevel = inject('getMaturityLevel')
 
 const props = defineProps({
   pillars: {type: Array, required: true},
