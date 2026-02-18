@@ -38,7 +38,7 @@
                 </div>
               </q-td>
               <q-td class="text-center">
-                <q-chip color="positive" text-color="white" dense>
+                <q-chip text-color="white" dense :style="{'backgroundColor': (props.row?.maturityLevel?.color || getMaturityLevel(props.row?.['avgScore'] ?? 0)?.color || '#9e9e9e')}">
                   {{ getMaturityLevel(props.row?.['avgScore'] ?? 0)?.name ?? '' }}
                   <span v-if="props.row?.maturityLevel?.name"><span class="q-mx-xs">&#8594;</span>{{ props.row.maturityLevel.name }}</span>
                 </q-chip>
