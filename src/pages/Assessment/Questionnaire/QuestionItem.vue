@@ -78,6 +78,17 @@
               </q-chip>
               <q-separator vertical inset spaced />
             </template>
+            <q-input
+                v-model="local.label"
+                label="Label"
+                name="label"
+                dense
+                filled
+                square
+                style="width:110px"
+                @update:model-value="debouncedUpdateQuestion"
+            />
+            <q-separator vertical inset spaced />
             <q-btn round flat color="grey" size="md" icon="content_copy" :loading="loading === 'duplicateQuestion'" @click="duplicateQuestion">
               <q-tooltip>Duplicate</q-tooltip>
             </q-btn>
@@ -188,7 +199,7 @@ const emit = defineEmits(['update:modelValue', 'delete', 'duplicate'])
 
 const $q = useQuasar()
 const loading = ref('')
-const local = reactive({ id: '', text: '', position: 0, isScore: true, maturityThreshold: null, maturityLevel: null, responseOptions: [] })
+const local = reactive({ id: '', text: '', label: '', position: 0, isScore: true, maturityThreshold: null, maturityLevel: null, responseOptions: [] })
 const proxyMaturity = reactive({ threshold: '', pillar: {id: null, name: ''} })
 const showCheck = ref(false)
 const addOptionDialog = ref(false)
@@ -201,6 +212,7 @@ const updateQuestion = () => {
   api()
     .put(`/questions/${local.id}`, {
       text: local.text,
+      label: local.label,
       isScore: local.isScore,
       maturityThreshold: local?.maturityThreshold ?? null,
       maturityLevelId: local?.maturityLevel?.['id'] ?? null,
