@@ -89,7 +89,3 @@ onMounted(() => {
       .finally(() => loading.value = false)
 })
 </script>
-
-<style lang="scss" scoped>
-
-</style>

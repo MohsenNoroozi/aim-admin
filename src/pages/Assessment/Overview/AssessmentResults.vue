@@ -13,9 +13,12 @@
       <AssessmentResultsPillars :pillars="data.pillars" :maturity-levels="assessment?.maturityLevels ?? []" :loading="loading" />
     </div>
   </div>
-  <div class="row reverse q-col-gutter-md">
+  <div class="row q-col-gutter-md">
     <div class="col-12">
       <AssessmentResultsQuestions />
+    </div>
+    <div class="col-12">
+      <AssessmentResultsDemographics />
     </div>
   </div>
 </template>
@@ -27,6 +30,7 @@ import {api} from 'boot/xhr'
 import AssessmentResultsKPIs from "pages/Assessment/Overview/AssessmentResultsKPIs.vue"
 import AssessmentResultsPillars from "pages/Assessment/Overview/AssessmentResultsPillars.vue"
 import AssessmentResultsQuestions from "pages/Assessment/Overview/AssessmentResultsQuestions.vue"
+import AssessmentResultsDemographics from "pages/Assessment/Overview/AssessmentResultsDemographics.vue"
 
 defineProps({
   assessment: {
