@@ -15,7 +15,7 @@
   </div>
   <div class="row q-col-gutter-md">
     <div class="col-12">
-      <AssessmentResultsQuestions />
+      <AssessmentResultsQuestions :assessment="assessment" />
     </div>
     <div class="col-12">
       <AssessmentResultsDemographics />

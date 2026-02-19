@@ -25,7 +25,7 @@
             :pagination="{ rowsPerPage: 0 }"
         >
           <template #body="props">
-            <q-tr>
+            <q-tr class="cursor-pointer" @click="openSegmentationDialog(props.row?.['id'], props.row.text)">
               <q-td class="text-center" style="min-width:60px">
                 {{ props.row?.['questionNumber'] }}
               </q-td>
@@ -53,19 +53,54 @@
         </q-table>
       </q-tab-panel>
     </q-tab-panels>
+
+    <q-dialog v-model="segmentationDialog.open" backdrop-filter="blur(4px)">
+      <q-card style="width:768px;max-width:90vw">
+        <q-card-section class="row items-start justify-between q-py-sm">
+          <div>
+            <div class="text-h6">Question Score by Segmentation</div>
+            <div class="text-caption text-grey ellipsis">{{ segmentationDialog?.questionText ?? '' }}</div>
+          </div>
+          <q-btn v-close-popup dense flat icon="close" round/>
+        </q-card-section>
+        <q-card-section class="q-pt-none overflow-auto" style="max-height:80vh">
+          <SegmentationComponent v-for="(segmentation, title) in segmentationDialog.data" :key="segmentation"
+              :title="title"
+              :rows="segmentation ?? []"
+              :levels="assessment?.['maturityLevels'] ?? []"
+          />
+        </q-card-section>
+      </q-card>
+    </q-dialog>
   </q-card>
 </template>
 
 <script setup>
-import {computed, inject, onMounted, ref, watch} from 'vue'
+import {computed, inject, onMounted, reactive, ref, watch} from 'vue'
 import {useRoute} from "vue-router"
 import {api} from "boot/xhr.js"
 import {numberFormat} from "boot/helper.js"
+import SegmentationComponent from "components/SegmentationComponent.vue"
+
+defineProps({
+  assessment: {
+    type: Object,
+    default: () => ({
+      pillars: [],
+      maturityLevels: [],
+    })
+  },
+})
 
 const route = useRoute()
 const loading = ref(false)
 const activePage = ref(null)
 const pages = ref([])
+const segmentationDialog = reactive({
+  open: false,
+  questionText: '',
+  data: [],
+})
 
 const questionColumns = [
   {name: 'questionNumber', label: '#', field: 'questionNumber', align: 'center', sortable: true},
@@ -78,6 +113,21 @@ const questionColumns = [
 const getMaturityLevel = inject('getMaturityLevel')
 
 const pillarPages = computed(() => pages.value.filter(p => !!p.pillar))
+
+const openSegmentationDialog = (questionId, questionText) => {
+  segmentationDialog.questionText = questionText
+  segmentationDialog.data = []
+  segmentationDialog.open = true
+  getQuestionSegmentations(questionId)
+}
+
+const getQuestionSegmentations = questionId => {
+  loading.value = true
+  api()
+      .get(`/assessments/${questionId}/segmentations`)
+      .then(r => segmentationDialog.data = r?.data)
+      .finally(() => loading.value = false)
+}
 
 watch(() => pillarPages.value, v => activePage.value = v?.[0]?.id ?? null, {immediate: true})
 
