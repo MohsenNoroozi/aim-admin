@@ -7,11 +7,14 @@
     <q-card-section>
       <div class="row q-col-gutter-md">
         <div v-for="(options,i) in data" :key="i" class="col-12 col-md-3 col-lg-4">
-          <div class="text-subtitle1">{{ i }}</div>
+          <div class="text-subtitle1">{{ options?.[0]?.['question_label'] || "&nbsp;" }}</div>
           <q-linear-progress v-for="opt in options" :key="opt.id" size="32px" rounded :value="opt.percent/100" color="teal-4" class="q-mt-sm">
             <div class="absolute-full flex items-center justify-between text-black text-caption q-px-sm">
-              <div>{{ opt.label }}</div>
-              <div class="q-ml-sm">{{ opt?.['participants_count'] }} - {{ percentFormat(opt.percent / 100) }}</div>
+              <div>{{ opt?.label ?? '' }}</div>
+              <div>
+                <q-chip dense color="transparent">{{ percentFormat(opt.percent / 100) }}</q-chip>
+                <q-chip dense icon="people">{{ opt?.['participants_count'] }}</q-chip>
+              </div>
             </div>
           </q-linear-progress>
         </div>

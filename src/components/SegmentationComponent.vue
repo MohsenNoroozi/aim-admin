@@ -13,8 +13,11 @@
         :style="{color: getMaturityLevel(row?.['avg_score'] ?? 0)?.color ?? 'rgba(0, 0, 0, 0.12)'}"
     >
       <div class="absolute-full flex items-center justify-between text-black text-caption q-px-sm">
-        <div>{{ row.label }}</div>
-        <div class="q-ml-sm text-subtitle2 text-bold">{{ row?.['avg_score'] ?? 0 }}</div>
+        <div class="text-subtitle1">{{ row.label }}</div>
+        <div class="q-ml-sm text-subtitle2 text-bold">
+          <q-chip dense icon="people" color="transparent">{{ row?.['participants_count'] ?? 0 }}</q-chip>
+          <q-chip dense>{{ numberFormat(row?.['avg_score'] ?? 0, 2) }}</q-chip>
+        </div>
       </div>
     </q-linear-progress>
   </div>
@@ -22,6 +25,7 @@
 
 <script setup>
 import {computed, inject} from 'vue'
+import {numberFormat} from "boot/helper.js"
 
 const props = defineProps({
   title: { type: String, default: '' },

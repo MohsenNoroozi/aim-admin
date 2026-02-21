@@ -38,8 +38,8 @@
                 </div>
               </q-td>
               <q-td class="text-center">
-                <q-chip text-color="white" dense :style="{'backgroundColor': (props.row?.maturityLevel?.color || getMaturityLevel(props.row?.['avgScore'] ?? 0)?.color || '#9e9e9e')}">
-                  {{ getMaturityLevel(props.row?.['avgScore'] ?? 0)?.name ?? '' }}
+                <q-chip v-if="props.row?.['avgScore']" text-color="white" dense :style="{'backgroundColor': (props.row?.maturityLevel?.color || getMaturityLevel(props.row?.['avgScore'] ?? 0)?.color || '#9e9e9e')}">
+                  {{ getMaturityLevel(props.row['avgScore'])?.name ?? '' }}
                   <span v-if="props.row?.maturityLevel?.name"><span class="q-mx-xs">&#8594;</span>{{ props.row.maturityLevel.name }}</span>
                 </q-chip>
               </q-td>
@@ -58,7 +58,7 @@
       <q-card style="width:768px;max-width:90vw">
         <q-card-section class="row items-start justify-between q-py-sm">
           <div>
-            <div class="text-h6">Question Score by Segmentation</div>
+            <div class="text-h6">Question Score by Segment</div>
             <div class="text-caption text-grey ellipsis">{{ segmentationDialog?.questionText ?? '' }}</div>
           </div>
           <q-btn v-close-popup dense flat icon="close" round/>
@@ -124,7 +124,7 @@ const openSegmentationDialog = (questionId, questionText) => {
 const getQuestionSegmentations = questionId => {
   loading.value = true
   api()
-      .get(`/assessments/${questionId}/segmentations`)
+      .get(`/questions/${questionId}/segmentations`)
       .then(r => segmentationDialog.data = r?.data)
       .finally(() => loading.value = false)
 }

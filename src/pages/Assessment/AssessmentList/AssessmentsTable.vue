@@ -9,14 +9,37 @@
       separator="vertical"
       @request="onRequest"
   >
-    <template v-slot:top="props">
+    <template v-slot:top="">
       <q-input v-model="search" autofocus color="primary" debounce="300" dense filled placeholder="Search Assessments" type="search" clearable>
         <template v-slot:prepend>
           <q-icon name="search"/>
         </template>
       </q-input>
       <q-space/>
-      <q-btn :icon="props.inFullscreen ? 'fullscreen_exit' : 'fullscreen'" :ripple="false" class="q-ml-md" dense flat round @click="props.toggleFullscreen"/>
+      <q-btn color="primary" label="Create Assessment" no-caps rounded @click="createDialog = true"/>
+      <q-dialog v-model="createDialog" backdrop-filter="blur(4px)" persistent>
+        <q-card style="width:90%;min-width:300px;max-width:500px">
+          <q-card-section>
+            <div class="text-h6">Create New Assessment</div>
+          </q-card-section>
+          <q-form @submit="createAssessment">
+            <q-card-section>
+              <q-input v-model="newAssessment.title" autofocus outlined bottom-slots label="Assessment Title" />
+              <OrganisationFilter v-model="newAssessment.organisationId" class="q-mb-md" :disable="!!organisationId" />
+            </q-card-section>
+            <q-card-actions align="right">
+              <q-btn v-close-popup flat label="Cancel"/>
+              <q-btn
+                  :disable="!(newAssessment.title && newAssessment.organisationId)"
+                  :loading="loading === 'createAssessment'"
+                  color="primary"
+                  icon="add" label="Create"
+                  type="submit"
+              />
+            </q-card-actions>
+          </q-form>
+        </q-card>
+      </q-dialog>
     </template>
 
     <template v-slot:body="props">
@@ -97,8 +120,10 @@
 
 <script setup>
 import {onMounted, ref, watch} from "vue"
-import {date} from "quasar"
+import {date, useQuasar} from "quasar"
+import {useRouter} from "vue-router"
 import {api} from "boot/xhr.js"
+import OrganisationFilter from "components/Filter/OrganisationFilter.vue"
 
 const props = defineProps({
   organisationId: {
@@ -106,6 +131,8 @@ const props = defineProps({
   },
 })
 
+const $q = useQuasar()
+const router = useRouter()
 const loading = ref('')
 const assessments = ref([])
 const search = ref('')
@@ -116,6 +143,8 @@ const pagination = ref({
   rowsPerPage: 50,
   rowsNumber: 0,
 })
+const createDialog = ref(false)
+const newAssessment = ref({organisationId: props.organisationId ?? '', title: ''})
 
 const columns = [
   {name: 'title', label: 'Title', field: 'title', sortable: true},
@@ -163,6 +192,20 @@ const onRowsPerPageChange = rowsPerPage => fetchData(0, rowsPerPage)
 const onRequest = props => {
   const {page, rowsPerPage, sortBy, descending} = props.pagination
   fetchData(page, rowsPerPage, sortBy, descending)
+}
+
+const createAssessment = () => {
+  loading.value = 'createAssessment'
+  api()
+      .post('/assessments', {
+        title: newAssessment.value.title,
+        organisationId: newAssessment.value.organisationId,
+      })
+      .then(r => {
+        $q.notify({type: "positive", message: 'Assessment created successfully'})
+        router.push({name: 'Assessment Details', params: {id: r.data.id}})
+      })
+      .finally(() => loading.value = '')
 }
 
 watch(search, () => {

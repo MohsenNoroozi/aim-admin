@@ -19,7 +19,7 @@
           <div class="row items-center">
             <div class="text-subtitle2">Response options</div>
             <q-space />
-            <q-btn dense color="primary" icon="add" label="Add option" @click="addOption" />
+            <q-btn dense color="primary" icon="add" label="Add Option" @click="addOption" />
           </div>
 
           <q-list bordered separator class="rounded-borders">

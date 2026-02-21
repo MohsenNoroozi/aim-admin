@@ -27,7 +27,7 @@
             <template v-if="!loading">
                 <div class="text-h5 text-bold ellipsis">
                   <q-icon name="circle" size="24px" :style="{'color': overallMaturityLevel?.color ?? 'transparent'}" />
-                  {{ overallMaturityLevel?.name ?? 'Unknown' }}
+                  {{ overallMaturityLevel?.name ?? '' }}
                 </div>
             </template>
             <div v-else class="text-h5 text-grey-5">

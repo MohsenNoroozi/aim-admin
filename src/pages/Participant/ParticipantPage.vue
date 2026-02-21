@@ -44,8 +44,7 @@
       <q-separator inset spaced/>
       <div class="q-px-md q-px-sm-lg q-px-md-xl">
         <q-tabs outside-arrows mobile-arrows active-color="primary" indicator-color="primary" no-caps stretch align="left">
-          <q-route-tab :ripple="false" :to="{name: 'Participant Answers'}" label="Answers" exact replace/>
-          <q-route-tab :ripple="false" :to="{name: 'Participant Feedback'}" label="Feedback" exact replace/>
+          <q-route-tab :ripple="false" :to="{name: 'Participant Feedback'}" label="Details" exact replace/>
         </q-tabs>
       </div>
     </q-card>

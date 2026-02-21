@@ -8,7 +8,7 @@
           <q-btn :loading="loading === 'createPage'" class="q-ml-sm" color="primary" dense flat icon="add" round @click="createPage"/>
         </q-toolbar>
         <q-separator />
-        <q-list id="tab-list" class="col overflow-auto">
+        <q-list id="tab-list" class="col fit overflow-auto">
           <q-item
             v-for="(p, i) in (assessment?.pages ?? [])"
             :key="i"
@@ -19,7 +19,11 @@
             clickable
             @click="activeTab = i"
           >
-            <q-item-section>Page {{ i + 1 }}: {{ p?.title || p?.pillar?.name || '' }}</q-item-section>
+            <q-item-section>
+              <q-item-label lines="1">
+                Page {{ i + 1 }}: {{ p?.title || p?.pillar?.name || '' }}
+              </q-item-label>
+            </q-item-section>
             <q-item-section side>
               <q-icon v-if="!p.isActive" name="unpublished" color="grey-5" size="xs" />
             </q-item-section>
@@ -53,6 +57,7 @@
               v-model="p.questions[idx]"
               :page-id="p.id"
               :assessment-id="assessment.id"
+              :opened="openedQuestionId === q.id"
               @delete="p.questions.splice(idx, 1)"
               @duplicate="v => p.questions.splice((idx + 1), 0, { ...v })"
             />
@@ -105,6 +110,7 @@ const pageDialog = reactive({
   page: {id: '', title: '', description: '', isActive: true},
 })
 const newQuestion = reactive({text: ''})
+const openedQuestionId = ref(null)
 
 const openPageDialog = page => {
   pageDialog.page = {
@@ -166,6 +172,7 @@ const createQuestion = p => {
     .post(`/pages/${p.id}/questions`, {text: newQuestion.text})
     .then(r => {
       (p.questions ??= []).push(r.data)
+      openedQuestionId.value = r.data.id
       newQuestion.text = ''
     })
     .finally(() => loading.value = '')

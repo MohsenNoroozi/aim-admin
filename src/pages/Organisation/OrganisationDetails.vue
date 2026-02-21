@@ -31,7 +31,7 @@
               @update:model-value="updateOrganisation('websiteLink')"
               label="Website"
               :loading="loading === `updateOrganisation-websiteLink`"
-              debounce="750"
+              debounce="1500"
               filled
               bottom-slots
               type="url"

@@ -1,6 +1,6 @@
 <template>
   <q-card class="q-mb-md bg-grey-2" :class="{'error': !local.text}">
-    <q-expansion-item dense expand-icon-toggle class="no-border bg-transparent">
+    <q-expansion-item dense expand-icon-toggle class="no-border bg-transparent" v-model="isOpen">
       <template #header>
         <div class="row items-center full-width q-gutter-sm">
           <q-input
@@ -114,6 +114,7 @@
                       <q-card-section class="q-pt-none">
                         <q-input ref="newOptionLabelField" v-model="newOption.label" label="Option Label" filled bottom-slots autofocus />
                         <q-select
+                            v-if="local.isScore"
                             v-model="newOption.score"
                             name="score"
                             label="Score"
@@ -125,7 +126,7 @@
 
                       <q-card-actions align="right" class="text-primary">
                         <q-btn flat label="Cancel" v-close-popup />
-                        <q-btn label="Add option" color="primary" icon="add" type="submit" />
+                        <q-btn label="Add option" color="primary" icon="add" type="submit" :disable="!newOption.label" />
                       </q-card-actions>
                     </q-form>
                   </q-card>
@@ -194,6 +195,7 @@ const props = defineProps({
   modelValue: { type: Object, required: true },
   pageId: {type: [String, Number], required: true},
   assessmentId: {type: [String, Number], required: true},
+  opened: Boolean
 })
 const emit = defineEmits(['update:modelValue', 'delete', 'duplicate'])
 
@@ -205,6 +207,7 @@ const showCheck = ref(false)
 const addOptionDialog = ref(false)
 const newOption = reactive({label: '', score: 0})
 const newOptionLabelField = ref(null)
+const isOpen = ref(false)
 
 const updateQuestion = () => {
   if (!local.text) return
@@ -325,6 +328,7 @@ const triggerCheckIcon = () => {
   setTimeout(() => showCheck.value = false, 1500)
 }
 
+watch(() => props.opened, v => v && (isOpen.value = true), { immediate: true })
 watch(() => props.modelValue, v => Object.assign(local, v), {immediate: true, deep: true})
 </script>
 
